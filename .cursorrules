@@ -1,0 +1,30 @@
+# DevTracker — Cursor Rules
+
+# Stack
+Framework: React 18 | Vite 5 | JavaScript | Tailwind CSS 3.4 | Recharts 2.x
+
+# Conventions
+- Composants : PascalCase, 1 composant par fichier, max 150 lignes
+- Hooks : prefixe use, separation logique/UI obligatoire
+- Props : toujours destructurees, defaultProps si optionnel
+- Pas de useEffect inutile — preferer les derivations
+
+# Style
+- Tailwind uniquement, pas de CSS inline
+- Dark mode par defaut (bg-slate-900)
+- Couleurs : coding=indigo-500 | web=emerald-500 | comm=amber-500 | inactivity=slate-500
+
+# Performance
+- useCallback sur les handlers de timer
+- useMemo sur les calculs de stats
+- JAMAIS de console.log en production
+
+# Donnees
+- Modele event-based (category + start + end)
+- localStorage pour la persistance
+- Toujours gerer localStorage vide ou corrompu
+- Durees calculees depuis timestamps
+
+# Securite
+- Toujours valider les donnees lues depuis localStorage
+- Toujours gerer les edge cases (session > 8h, multi-tabs, refresh)

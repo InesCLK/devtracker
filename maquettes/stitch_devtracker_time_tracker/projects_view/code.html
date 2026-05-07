@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary": "#ffb784",
+                      "outline": "#958da1",
+                      "on-tertiary-fixed": "#301400",
+                      "surface-container-high": "#28283d",
+                      "secondary-fixed": "#f0dbff",
+                      "on-secondary-container": "#d6a9ff",
+                      "on-error": "#690005",
+                      "on-surface-variant": "#ccc3d8",
+                      "on-surface": "#e2e0fc",
+                      "on-secondary": "#490080",
+                      "on-primary": "#3f008e",
+                      "surface-container-highest": "#333348",
+                      "surface-container": "#1e1e32",
+                      "surface": "#111125",
+                      "inverse-primary": "#732ee4",
+                      "on-primary-fixed": "#25005a",
+                      "surface-dim": "#111125",
+                      "primary-fixed": "#eaddff",
+                      "primary-container": "#7c3aed",
+                      "surface-tint": "#d2bbff",
+                      "inverse-surface": "#e2e0fc",
+                      "surface-bright": "#37374d",
+                      "secondary-container": "#6f00be",
+                      "on-tertiary-fixed-variant": "#713700",
+                      "tertiary-container": "#a15100",
+                      "surface-variant": "#333348",
+                      "on-tertiary": "#4f2500",
+                      "error": "#ffb4ab",
+                      "on-primary-container": "#ede0ff",
+                      "on-error-container": "#ffdad6",
+                      "background": "#111125",
+                      "inverse-on-surface": "#2f2e43",
+                      "surface-container-low": "#1a1a2e",
+                      "secondary-fixed-dim": "#ddb7ff",
+                      "error-container": "#93000a",
+                      "on-primary-fixed-variant": "#5a00c6",
+                      "surface-container-lowest": "#0c0c1f",
+                      "on-secondary-fixed-variant": "#6900b3",
+                      "on-secondary-fixed": "#2c0051",
+                      "tertiary-fixed-dim": "#ffb784",
+                      "outline-variant": "#4a4455",
+                      "primary": "#d2bbff",
+                      "primary-fixed-dim": "#d2bbff",
+                      "on-background": "#e2e0fc",
+                      "secondary": "#ddb7ff",
+                      "tertiary-fixed": "#ffdcc6",
+                      "on-tertiary-container": "#ffe0cd"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "sm": "8px",
+                      "md": "16px",
+                      "base": "4px",
+                      "sidebar-width": "240px",
+                      "xs": "4px",
+                      "xl": "32px",
+                      "lg": "24px",
+                      "gutter": "16px"
+              },
+              "fontFamily": {
+                      "body-lg": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "label-md": ["Inter"],
+                      "code": ["monospace"],
+                      "body-md": ["Inter"],
+                      "h2": ["Inter"],
+                      "h1": ["Inter"],
+                      "display": ["Inter"]
+              },
+              "fontSize": {
+                      "body-lg": ["15px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                      "label-md": ["13px", {"lineHeight": "18px", "fontWeight": "500"}],
+                      "code": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "h2": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                      "h1": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "display": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+      </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body {
+            background-color: #111125;
+            color: #e2e0fc;
+            font-family: 'Inter', sans-serif;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111125;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4a4455;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="overflow-hidden">
+<!-- Side Navigation Bar -->
+<aside class="w-sidebar-width h-screen fixed left-0 top-0 border-r border-outline-variant bg-surface-dim flex flex-col py-lg z-50">
+<div class="px-lg mb-xl">
+<h1 class="font-h1 text-h1 font-black text-primary tracking-tight">DevTracker</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant opacity-70">Technical Workflow</p>
+</div>
+<nav class="flex-1 overflow-y-auto">
+<ul class="space-y-base px-sm">
+<li><a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface px-4 py-2 transition-colors hover:bg-surface-container-high group" href="#"><span class="material-symbols-outlined" data-icon="dashboard">dashboard</span><span class="font-label-md text-label-md">Overview</span></a></li>
+<li><a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface px-4 py-2 transition-colors hover:bg-surface-container-high group" href="#"><span class="material-symbols-outlined" data-icon="timer">timer</span><span class="font-label-md text-label-md">Timer</span></a></li>
+<li><a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface px-4 py-2 transition-colors hover:bg-surface-container-high group" href="#"><span class="material-symbols-outlined" data-icon="bar_chart">bar_chart</span><span class="font-label-md text-label-md">Reports</span></a></li>
+<li><a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface px-4 py-2 transition-colors hover:bg-surface-container-high group" href="#"><span class="material-symbols-outlined" data-icon="verified_user">verified_user</span><span class="font-label-md text-label-md">Approvals</span></a></li>
+<li><a class="flex items-center gap-md text-primary font-bold bg-surface-container-highest border-l-4 border-primary px-4 py-2 transition-all duration-150 ease-in-out group" href="#"><span class="material-symbols-outlined" data-icon="folder" style="font-variation-settings: 'FILL' 1;">folder</span><span class="font-label-md text-label-md">Projects</span></a></li>
+<li><a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface px-4 py-2 transition-colors hover:bg-surface-container-high group" href="#"><span class="material-symbols-outlined" data-icon="person">person</span><span class="font-label-md text-label-md">Clients</span></a></li>
+<li><a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface px-4 py-2 transition-colors hover:bg-surface-container-high group" href="#"><span class="material-symbols-outlined" data-icon="group">group</span><span class="font-label-md text-label-md">Members</span></a></li>
+<li><a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface px-4 py-2 transition-colors hover:bg-surface-container-high group" href="#"><span class="material-symbols-outlined" data-icon="payments">payments</span><span class="font-label-md text-label-md">Billable rates</span></a></li>
+<li><a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface px-4 py-2 transition-colors hover:bg-surface-container-high group" href="#"><span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span><span class="font-label-md text-label-md">Invoices</span></a></li>
+</ul>
+</nav>
+<div class="px-sm pt-lg border-t border-outline-variant space-y-base">
+<button class="w-full bg-primary-container text-on-primary-container font-label-md text-label-md py-sm rounded-xl hover:opacity-90 transition-all mb-lg">New Workspace</button>
+<a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface px-4 py-2 transition-colors hover:bg-surface-container-high" href="#"><span class="material-symbols-outlined" data-icon="settings">settings</span><span class="font-label-md text-label-md">Settings</span></a>
+<a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface px-4 py-2 transition-colors hover:bg-surface-container-high" href="#"><span class="material-symbols-outlined" data-icon="help">help</span><span class="font-label-md text-label-md">Help</span></a>
+</div>
+</aside>
+<!-- Main View Container -->
+<main class="ml-sidebar-width h-screen flex flex-col bg-surface-container-low">
+<!-- Top Sticky Timer Bar -->
+<header class="sticky top-0 z-40 h-16 w-full px-lg bg-surface-container border-b border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-outline" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md font-body-md text-on-surface w-64" placeholder="Find project..." type="text"/>
+</div>
+<div class="flex items-center gap-xl">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-outline" data-icon="folder">folder</span>
+<span class="material-symbols-outlined text-outline" data-icon="sell">sell</span>
+<span class="material-symbols-outlined text-outline" data-icon="monetization_on">monetization_on</span>
+</div>
+<div class="flex items-center gap-lg bg-surface-container-highest px-md py-xs rounded-xl border border-outline-variant">
+<span class="font-code text-primary font-bold text-h2">0:00:00</span>
+<button class="bg-primary-container text-on-primary-container px-lg py-xs rounded-lg font-label-md text-label-md flex items-center gap-xs hover:scale-95 active:opacity-80 transition-transform">
+<span class="material-symbols-outlined" data-icon="play_arrow" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+                        Play
+                    </button>
+</div>
+<img alt="User Avatar" class="w-8 h-8 rounded-full border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAiVK9RFOXJSmuCs1yWhjtxgALaJ4nzA_2PLIWFsUQWfAHb-hheqx2d9xMvAj3Kkc-HcdD7xPJpU3E4Uy0_em4ppLplqmvHu-OPEBU4e82Ohv4mPZunl568dz0d_ayzb2YOLs2UuW-XhtIMjE2kX6q_Z7VCBGlbNcHpsAdqwttNFmFmkIenY5FtEEqLHmseOo2KscsvAWS8diAVHsEEpoGxWsylgNRAY2nK4jx7NXReBun1hMUi8tv4M1e9gSoy6SMifnc4-obYKwTv"/>
+</div>
+</header>
+<!-- Page Content -->
+<div class="flex-1 overflow-y-auto p-xl">
+<!-- Projects Header -->
+<div class="flex items-center justify-between mb-xl">
+<div>
+<h2 class="font-h1 text-h1 text-on-surface">Projects</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Manage and organize your technical workflows.</p>
+</div>
+<button class="bg-primary-container text-on-primary-container px-lg py-sm rounded-xl font-label-md text-label-md flex items-center gap-xs hover:opacity-90 transition-all">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                    + New project
+                </button>
+</div>
+<!-- Filters Section -->
+<div class="flex flex-col gap-md mb-xl">
+<div class="flex items-center gap-md">
+<div class="relative">
+<button class="bg-surface-container-high border border-outline-variant text-on-surface px-md py-sm rounded-lg font-label-md text-label-md flex items-center gap-sm hover:bg-surface-container-highest transition-colors">
+                            Show all
+                            <span class="material-symbols-outlined" data-icon="expand_more">expand_more</span>
+</button>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-sm">
+<button class="bg-transparent border border-outline-variant text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest px-md py-xs rounded-full font-label-sm text-label-sm flex items-center gap-xs transition-colors">
+<span class="material-symbols-outlined text-[16px]" data-icon="person">person</span>
+                        Client
+                    </button>
+<button class="bg-transparent border border-outline-variant text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest px-md py-xs rounded-full font-label-sm text-label-sm flex items-center gap-xs transition-colors">
+<span class="material-symbols-outlined text-[16px]" data-icon="group">group</span>
+                        Member
+                    </button>
+<button class="bg-transparent border border-outline-variant text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest px-md py-xs rounded-full font-label-sm text-label-sm flex items-center gap-xs transition-colors">
+<span class="material-symbols-outlined text-[16px]" data-icon="monetization_on">monetization_on</span>
+                        Billable
+                    </button>
+<button class="bg-transparent border border-outline-variant text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest px-md py-xs rounded-full font-label-sm text-label-sm flex items-center gap-xs transition-colors">
+<span class="material-symbols-outlined text-[16px]" data-icon="search">search</span>
+                        Project name
+                    </button>
+<button class="bg-transparent border border-outline-variant text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest px-md py-xs rounded-full font-label-sm text-label-sm flex items-center gap-xs transition-colors">
+<span class="material-symbols-outlined text-[16px]" data-icon="grid_view">grid_view</span>
+                        Template
+                    </button>
+</div>
+</div>
+<!-- Main Content: Empty State -->
+<div class="flex flex-col items-center justify-center py-xl bg-surface-container rounded-xl border border-outline-variant min-h-[400px]">
+<div class="relative w-64 h-64 mb-lg flex items-center justify-center">
+<div class="absolute inset-0 bg-primary opacity-5 rounded-full blur-3xl animate-pulse"></div>
+<div class="relative z-10 w-48 h-48 border-2 border-primary border-dashed rounded-xl flex items-center justify-center rotate-3">
+<div class="w-40 h-40 bg-surface-container-highest border border-outline-variant rounded-lg flex flex-col items-center justify-center -rotate-6 shadow-2xl">
+<span class="material-symbols-outlined text-primary text-[64px]" data-icon="folder_zip" style="font-variation-settings: 'FILL' 0;">folder_zip</span>
+<div class="w-12 h-1 bg-primary-container mt-md rounded-full opacity-50"></div>
+<div class="w-8 h-1 bg-outline-variant mt-xs rounded-full opacity-30"></div>
+</div>
+</div>
+</div>
+<h3 class="font-h1 text-h1 text-on-surface mb-sm">Create a project and get organized</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-center max-w-md mb-xl">
+                    Projects help you track time for specific clients and tasks. Start by creating your first project to see detailed reports and insights.
+                </p>
+<button class="bg-primary-container text-on-primary-container px-xl py-md rounded-xl font-h2 text-h2 hover:opacity-90 transition-all shadow-lg shadow-primary-container/20">
+                    Create a project
+                </button>
+<!-- Visual Accent Illustration -->
+<div class="mt-xl opacity-20 pointer-events-none">
+<div class="flex gap-md">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<div class="w-2 h-2 rounded-full bg-outline"></div>
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+</div>
+</div>
+</div>
+<!-- Information Cards (Bento Style) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-lg mt-xl">
+<div class="p-lg bg-surface-container-low border border-outline-variant rounded-xl flex flex-col gap-sm">
+<span class="material-symbols-outlined text-primary" data-icon="bolt">bolt</span>
+<h4 class="font-h2 text-h2 text-on-surface">Quick Start</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Duplicate templates from previous projects to save time on setup.</p>
+</div>
+<div class="p-lg bg-surface-container-low border border-outline-variant rounded-xl flex flex-col gap-sm">
+<span class="material-symbols-outlined text-secondary" data-icon="analytics">analytics</span>
+<h4 class="font-h2 text-h2 text-on-surface">Live Tracking</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Monitor project health and budget burn-rates in real-time as you log hours.</p>
+</div>
+<div class="p-lg bg-surface-container-low border border-outline-variant rounded-xl flex flex-col gap-sm">
+<span class="material-symbols-outlined text-tertiary" data-icon="group_add">group_add</span>
+<h4 class="font-h2 text-h2 text-on-surface">Collaboration</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Assign team members and set billable rates per project or per user.</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Contextual FAB (Only for Home/Dashboard - Suppressed here based on logic, but available if needed for specific flows) -->
+<!-- Not rendered as per "Contextual FAB Suppression" for Projects/Detail screens -->
+</body></html>

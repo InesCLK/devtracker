@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Members - DevTracker</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111125;
+        }
+        /* Custom scrollbar for high-density data */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111125;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2D2D44;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4a4455;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary": "#ffb784",
+                      "outline": "#958da1",
+                      "on-tertiary-fixed": "#301400",
+                      "surface-container-high": "#28283d",
+                      "secondary-fixed": "#f0dbff",
+                      "on-secondary-container": "#d6a9ff",
+                      "on-error": "#690005",
+                      "on-surface-variant": "#ccc3d8",
+                      "on-surface": "#e2e0fc",
+                      "on-secondary": "#490080",
+                      "on-primary": "#3f008e",
+                      "surface-container-highest": "#333348",
+                      "surface-container": "#1e1e32",
+                      "surface": "#111125",
+                      "inverse-primary": "#732ee4",
+                      "on-primary-fixed": "#25005a",
+                      "surface-dim": "#111125",
+                      "primary-fixed": "#eaddff",
+                      "primary-container": "#7c3aed",
+                      "surface-tint": "#d2bbff",
+                      "inverse-surface": "#e2e0fc",
+                      "surface-bright": "#37374d",
+                      "secondary-container": "#6f00be",
+                      "on-tertiary-fixed-variant": "#713700",
+                      "tertiary-container": "#a15100",
+                      "surface-variant": "#333348",
+                      "on-tertiary": "#4f2500",
+                      "error": "#ffb4ab",
+                      "on-primary-container": "#ede0ff",
+                      "on-error-container": "#ffdad6",
+                      "background": "#111125",
+                      "inverse-on-surface": "#2f2e43",
+                      "surface-container-low": "#1a1a2e",
+                      "secondary-fixed-dim": "#ddb7ff",
+                      "error-container": "#93000a",
+                      "on-primary-fixed-variant": "#5a00c6",
+                      "surface-container-lowest": "#0c0c1f",
+                      "on-secondary-fixed-variant": "#6900b3",
+                      "on-secondary-fixed": "#2c0051",
+                      "tertiary-fixed-dim": "#ffb784",
+                      "outline-variant": "#4a4455",
+                      "primary": "#d2bbff",
+                      "primary-fixed-dim": "#d2bbff",
+                      "on-background": "#e2e0fc",
+                      "secondary": "#ddb7ff",
+                      "tertiary-fixed": "#ffdcc6",
+                      "on-tertiary-container": "#ffe0cd"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "sm": "8px",
+                      "md": "16px",
+                      "base": "4px",
+                      "sidebar-width": "240px",
+                      "xs": "4px",
+                      "xl": "32px",
+                      "lg": "24px",
+                      "gutter": "16px"
+              },
+              "fontFamily": {
+                      "body-lg": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "label-md": ["Inter"],
+                      "code": ["monospace"],
+                      "body-md": ["Inter"],
+                      "h2": ["Inter"],
+                      "h1": ["Inter"],
+                      "display": ["Inter"]
+              },
+              "fontSize": {
+                      "body-lg": ["15px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                      "label-md": ["13px", {"lineHeight": "18px", "fontWeight": "500"}],
+                      "code": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "h2": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                      "h1": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "display": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface">
+<!-- Side Navigation Shell -->
+<aside class="w-sidebar-width h-screen fixed left-0 top-0 border-r border-outline-variant bg-surface-dim flex flex-col py-lg z-50">
+<div class="px-lg mb-xl">
+<h1 class="font-h1 text-h1 font-black text-primary tracking-tight">DevTracker</h1>
+<p class="text-label-sm font-label-sm text-on-surface-variant mt-xs">Technical Workflow</p>
+</div>
+<nav class="flex-1 overflow-y-auto space-y-xs">
+<!-- Navigation Items Mapping from JSON -->
+<a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface px-lg py-2 transition-colors hover:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="font-label-md text-label-md">Overview</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface px-lg py-2 transition-colors hover:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined text-[20px]">timer</span>
+<span class="font-label-md text-label-md">Timer</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface px-lg py-2 transition-colors hover:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined text-[20px]">bar_chart</span>
+<span class="font-label-md text-label-md">Reports</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface px-lg py-2 transition-colors hover:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined text-[20px]">verified_user</span>
+<span class="font-label-md text-label-md">Approvals</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface px-lg py-2 transition-colors hover:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined text-[20px]">folder</span>
+<span class="font-label-md text-label-md">Projects</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface px-lg py-2 transition-colors hover:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined text-[20px]">person</span>
+<span class="font-label-md text-label-md">Clients</span>
+</a>
+<!-- Active Tab: Members -->
+<a class="flex items-center gap-md text-primary font-bold bg-surface-container-highest border-l-4 border-primary px-lg py-2" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="font-label-md text-label-md">Members</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface px-lg py-2 transition-colors hover:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+<span class="font-label-md text-label-md">Billable rates</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface px-lg py-2 transition-colors hover:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+<span class="font-label-md text-label-md">Invoices</span>
+</a>
+</nav>
+<div class="px-lg mt-auto pt-lg border-t border-outline-variant space-y-xs">
+<button class="w-full bg-primary-container text-on-primary-container rounded-xl py-sm font-label-md text-label-md hover:opacity-90 transition-opacity mb-md">
+                New Workspace
+            </button>
+<a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface py-2 transition-colors hover:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface py-2 transition-colors hover:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined text-[20px]">help</span>
+<span class="font-label-md text-label-md">Help</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-sidebar-width min-h-screen flex flex-col">
+<!-- Sticky Top Timer Bar -->
+<header class="sticky top-0 z-40 h-16 bg-surface-container border-b border-outline-variant flex items-center justify-between px-lg">
+<div class="flex items-center flex-1 max-w-2xl">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-xl pl-10 pr-md py-2 text-body-md font-body-md focus:border-primary focus:ring-0 transition-colors" placeholder="Search members, teams or tags..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-lg ml-lg">
+<div class="flex items-center gap-sm px-md py-2 bg-surface-container-highest rounded-xl border border-outline-variant">
+<span class="font-code text-code text-primary font-bold">0:00:00</span>
+<button class="bg-primary-container text-on-primary-container p-1 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</div>
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer">folder</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer">sell</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer">monetization_on</span>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img alt="User Avatar" class="w-full h-full object-cover" data-alt="A professional headshot of a software engineer for a technical profile. The subject is a male in his late 20s with short dark hair and a neutral expression, wearing a clean, dark casual shirt. The background is a blurred office environment with cool blue and violet ambient lighting, matching a dark-mode UI aesthetic. The lighting is crisp and soft, emphasizing high-fidelity detail." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDz8sqAuUlN0eddsS7BrebZ54k07wx-R_7LSAALk561ieqFSE9R0-wI7kVy9iH2x1cVJU_GcwEOs7BsXTPwcCjWqNtarG0moZBHYBLB9RRbrQ2mP_oRFZyg7HXKVnullNHLnQd2Ts4-oxa_n5mblS1uCF65Dof5S5nd7mzvcf0FAL6GGLcW7uSU0yIWJUJgdS16nNo2seRIynRB--Nyrk20cJq9-oMURREb3lipVjpDUOXFMzCJ5MYZVd3TFPwUAUr74E4OJWYUNnOb"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Content Canvas -->
+<div class="p-lg space-y-lg">
+<!-- Page Header -->
+<div class="flex items-end justify-between">
+<div>
+<h2 class="font-h1 text-h1 text-on-surface">Members</h2>
+<p class="text-body-md font-body-md text-on-surface-variant">Manage your technical team and their workspace permissions.</p>
+</div>
+<button class="bg-primary-container text-on-primary-container font-label-md text-label-md px-lg py-sm rounded-xl flex items-center gap-sm hover:opacity-90 transition-opacity active:scale-95">
+<span class="material-symbols-outlined text-[18px]">person_add</span>
+                    Invite members
+                </button>
+</div>
+<!-- Admin Banner -->
+<div class="bg-surface-container-high border border-outline-variant rounded-xl p-md flex items-center justify-between">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 bg-primary-container/20 rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">admin_panel_settings</span>
+</div>
+<div>
+<h3 class="font-label-md text-label-md text-on-surface">Organization Management</h3>
+<p class="text-label-sm font-label-sm text-on-surface-variant">You are viewing the current workspace. Advanced billing and organization-wide security settings are available in the Admin Console.</p>
+</div>
+</div>
+<button class="border border-outline-variant hover:bg-surface-container-highest text-on-surface font-label-md text-label-md px-md py-2 rounded-xl transition-colors">
+                    Go to Admin Console
+                </button>
+</div>
+<!-- Filters -->
+<div class="flex items-center gap-md pb-base">
+<div class="flex bg-surface-container border border-outline-variant rounded-xl p-1">
+<button class="bg-surface-container-highest text-primary font-label-md text-label-md px-md py-1.5 rounded-lg">Everyone</button>
+<button class="text-on-surface-variant hover:text-on-surface font-label-md text-label-md px-md py-1.5 rounded-lg transition-colors">Admins</button>
+<button class="text-on-surface-variant hover:text-on-surface font-label-md text-label-md px-md py-1.5 rounded-lg transition-colors">Managers</button>
+<button class="text-on-surface-variant hover:text-on-surface font-label-md text-label-md px-md py-1.5 rounded-lg transition-colors">Regular</button>
+</div>
+<div class="h-8 w-[1px] bg-outline-variant"></div>
+<button class="flex items-center gap-xs text-on-surface-variant hover:text-on-surface font-label-md text-label-md px-sm py-2">
+<span>Filter by Team</span>
+<span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+</div>
+<!-- Members Table -->
+<div class="bg-surface-container rounded-xl border border-outline-variant overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low border-b border-outline-variant">
+<tr>
+<th class="px-md py-3 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Name</th>
+<th class="px-md py-3 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Rate</th>
+<th class="px-md py-3 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Cost</th>
+<th class="px-md py-3 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Work hours</th>
+<th class="px-md py-3 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Access rights</th>
+<th class="px-md py-3 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Teams</th>
+<th class="px-md py-3 w-10"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-high transition-colors group">
+<td class="px-md py-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-xl overflow-hidden border border-outline-variant">
+<img alt="Marcus Dev" class="w-full h-full object-cover" data-alt="A close-up portrait of a developer with glasses and a thoughtful expression. The background features subtle hints of a technical workspace with lines of code displayed on a monitor. The image is rendered with deep shadows and soft violet highlights, creating a focused, professional tech environment aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtayT1o7OpRCtEPHSXVv06jNKwLN87INdKdZA9qB8boi6Ply2Ht5zeusZGSm9OYVHGWQa7CZtE-6SiZTBVMYIE1TLEuO2F9yrL7vZYXhpCyt9so23YhzH503wu2qSzP0IRugpHCyds7Y909iORnYgJIffEWlUQoptmkieU45w--UhX0GdCsBdCuDiqjL4vNhQOJHC6kP2NWi7jtSFVLgr_se8UjJHCanxbi4sTaCYVczW5pqhqtBVFNSlJMHmut9YsmdqqMx3KASyI"/>
+</div>
+<div>
+<div class="font-label-md text-label-md text-on-surface">Marcus Dev</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">marcus@devtracker.io</div>
+</div>
+</div>
+</td>
+<td class="px-md py-md font-code text-code text-on-surface">$85.00/hr</td>
+<td class="px-md py-md font-code text-code text-on-surface">$12,400.00</td>
+<td class="px-md py-md font-code text-code text-on-surface">146.5h</td>
+<td class="px-md py-md">
+<span class="bg-primary-container/20 text-primary border border-primary/30 px-sm py-1 rounded-lg text-label-sm font-label-sm">Workspace Admin</span>
+</td>
+<td class="px-md py-md">
+<div class="flex flex-wrap gap-xs">
+<span class="bg-surface-container-highest border border-outline-variant px-xs py-0.5 rounded-lg text-[11px] font-label-sm text-on-surface-variant">Engineering</span>
+<span class="bg-surface-container-highest border border-outline-variant px-xs py-0.5 rounded-lg text-[11px] font-label-sm text-on-surface-variant">Mobile</span>
+</div>
+</td>
+<td class="px-md py-md text-right">
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 cursor-pointer hover:text-on-surface transition-all">more_vert</span>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-high transition-colors group">
+<td class="px-md py-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-xl overflow-hidden border border-outline-variant">
+<img alt="Sarah Chen" class="w-full h-full object-cover" data-alt="A portrait of a female software engineer in a modern dark-themed studio. She has a confident smile and is wearing a sleek black hoodie. The background is dark with geometric patterns illuminated by neon violet and blue light strips, reflecting a high-end corporate tech environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJdwLOOZqQzCe590jwQCkN03MdgHyMRvwpHHO4sDIdkiHEFNKk0asANUlMU3Dffjww_qnWUkPxp2W9gJz15CZQehihymM1KT8Brpi8RlvTUOFprZ0phNGbVx5kDiJeb_uCByMKC4mRNgpt4c9U9gricI5XKZLfy44Ss0IUnmcLt3tJH4a7bFd4qjD8FIXAraEHpmi4LM05cGaMi-O8wFMdQf1lILSlRhfkmAEWodYfhCECnQUPBkDBdEL80VJltfTT1IIbX79HJJfg"/>
+</div>
+<div>
+<div class="font-label-md text-label-md text-on-surface">Sarah Chen</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">s.chen@devtracker.io</div>
+</div>
+</div>
+</td>
+<td class="px-md py-md font-code text-code text-on-surface">$72.00/hr</td>
+<td class="px-md py-md font-code text-code text-on-surface">$10,512.00</td>
+<td class="px-md py-md font-code text-code text-on-surface">160.0h</td>
+<td class="px-md py-md">
+<span class="bg-surface-container-highest text-on-surface-variant border border-outline-variant px-sm py-1 rounded-lg text-label-sm font-label-sm">Team Manager</span>
+</td>
+<td class="px-md py-md">
+<div class="flex flex-wrap gap-xs">
+<span class="bg-surface-container-highest border border-outline-variant px-xs py-0.5 rounded-lg text-[11px] font-label-sm text-on-surface-variant">Frontend</span>
+</div>
+</td>
+<td class="px-md py-md text-right">
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 cursor-pointer hover:text-on-surface transition-all">more_vert</span>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-high transition-colors group">
+<td class="px-md py-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-xl overflow-hidden border border-outline-variant">
+<img alt="Alex Rivera" class="w-full h-full object-cover" data-alt="A professional headshot of a developer in a dark environment. The lighting is low-key, with a focus on facial features. Subtle violet lens flares add a modern, tech-forward touch. The background is a minimalist, out-of-focus server room, emphasizing a technical role and corporate precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBCnALCKwg7u8mj-z8In47ZwPfac8ifXzWaGYuUs1iNV4D_bejKdxYmCxB9jbvfosqJTL4xwOOCKEsMNqgRtY2HKscaZXr8eAhWKDZMZxpN12M-XDmGHM_LGUIHmbJ6KiVz_oEFXVWDqmdH3T-oyVyPkacHLs_POCwgRTLceA5aoOdEnRcwpCDmRAWSqG8cGI9UE4RpaI-oxlVvkdZZSWTlPb0Vlojm44HPMoHRTkufNqFm9jryDjDnw93kzgaZDeI2Wlq9vFgdRMl"/>
+</div>
+<div>
+<div class="font-label-md text-label-md text-on-surface">Alex Rivera</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">alex.r@devtracker.io</div>
+</div>
+</div>
+</td>
+<td class="px-md py-md font-code text-code text-on-surface">$65.00/hr</td>
+<td class="px-md py-md font-code text-code text-on-surface">$9,230.00</td>
+<td class="px-md py-md font-code text-code text-on-surface">142.0h</td>
+<td class="px-md py-md">
+<span class="bg-surface-container-highest text-on-surface-variant border border-outline-variant px-sm py-1 rounded-lg text-label-sm font-label-sm">Regular User</span>
+</td>
+<td class="px-md py-md">
+<div class="flex flex-wrap gap-xs">
+<span class="bg-surface-container-highest border border-outline-variant px-xs py-0.5 rounded-lg text-[11px] font-label-sm text-on-surface-variant">Backend</span>
+<span class="bg-surface-container-highest border border-outline-variant px-xs py-0.5 rounded-lg text-[11px] font-label-sm text-on-surface-variant">DevOps</span>
+</div>
+</td>
+<td class="px-md py-md text-right">
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 cursor-pointer hover:text-on-surface transition-all">more_vert</span>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-high transition-colors group">
+<td class="px-md py-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-xl overflow-hidden border border-outline-variant">
+<img alt="Elena Volkov" class="w-full h-full object-cover" data-alt="A portrait of a UX designer in a high-density data management interface setting. She is looking slightly off-camera with a neutral, professional demeanor. The room lighting is dark and moody, with sharp highlights on the hair and profile. A subtle color palette of midnight blue and deep purple dominates the scene." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCW3hxQQUFPjFUU306Bij6TDiDWlaCtfq4B8LKLCpbSzbpFdU8LLE3WQ8wM6v8DTWoeORN9-Ume1DDZKOf3J9a7vpPPudEgXYlliFSncC-QSsziTbbABvsPXgUs0-YmKt6axdWoO5WyCYqxpwhVwNT5iLFEpEqcEMl7p6z0R1J8qYiVKsK8bpDgYMAVZFxYu6PxwfLNIAlDcBVPX8ln3Y1FCg5tGBFQA--sELDcmAznA2dkdbpamUHI6o43f_10WRnv3ek3h8h2Z0rD"/>
+</div>
+<div>
+<div class="font-label-md text-label-md text-on-surface">Elena Volkov</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">elena@devtracker.io</div>
+</div>
+</div>
+</td>
+<td class="px-md py-md font-code text-code text-on-surface">$78.00/hr</td>
+<td class="px-md py-md font-code text-code text-on-surface">$9,672.00</td>
+<td class="px-md py-md font-code text-code text-on-surface">124.0h</td>
+<td class="px-md py-md">
+<span class="bg-surface-container-highest text-on-surface-variant border border-outline-variant px-sm py-1 rounded-lg text-label-sm font-label-sm">Regular User</span>
+</td>
+<td class="px-md py-md">
+<div class="flex flex-wrap gap-xs">
+<span class="bg-surface-container-highest border border-outline-variant px-xs py-0.5 rounded-lg text-[11px] font-label-sm text-on-surface-variant">Design</span>
+</div>
+</td>
+<td class="px-md py-md text-right">
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 cursor-pointer hover:text-on-surface transition-all">more_vert</span>
+</td>
+</tr>
+</tbody>
+</table>
+<!-- Pagination / Footer -->
+<div class="bg-surface-container-low px-md py-sm border-t border-outline-variant flex items-center justify-between">
+<div class="text-label-sm font-label-sm text-on-surface-variant">
+                        Showing 4 of 12 members
+                    </div>
+<div class="flex items-center gap-sm">
+<button class="p-1 rounded-lg border border-outline-variant hover:bg-surface-container-high transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="p-1 rounded-lg border border-outline-variant hover:bg-surface-container-high transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Bento Stats Grid -->
+<div class="grid grid-cols-12 gap-lg">
+<div class="col-span-12 md:col-span-4 bg-surface-container-high border border-outline-variant rounded-xl p-md">
+<div class="flex items-center justify-between mb-sm">
+<h4 class="text-label-sm font-label-sm text-on-surface-variant uppercase">Total Team Cost (Monthly)</h4>
+<span class="material-symbols-outlined text-primary">trending_up</span>
+</div>
+<p class="text-display font-display text-on-surface">$42,814.00</p>
+<p class="text-label-sm font-label-sm text-tertiary mt-xs">+12% vs last month</p>
+</div>
+<div class="col-span-12 md:col-span-4 bg-surface-container-high border border-outline-variant rounded-xl p-md">
+<div class="flex items-center justify-between mb-sm">
+<h4 class="text-label-sm font-label-sm text-on-surface-variant uppercase">Efficiency Rate</h4>
+<span class="material-symbols-outlined text-primary">bolt</span>
+</div>
+<p class="text-display font-display text-on-surface">94.2%</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant mt-xs">Across all teams</p>
+</div>
+<div class="col-span-12 md:col-span-4 bg-surface-container-high border border-outline-variant rounded-xl p-md">
+<div class="flex items-center justify-between mb-sm">
+<h4 class="text-label-sm font-label-sm text-on-surface-variant uppercase">Open Seats</h4>
+<span class="material-symbols-outlined text-primary">group_add</span>
+</div>
+<p class="text-display font-display text-on-surface">3 / 15</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant mt-xs">Available for recruitment</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Contextual FAB (Hidden on Members View as per rules, but included for system integrity if needed elsewhere) -->
+<!-- The mandate says suppress FAB on Details and Task-Focused screens. Members is a list view but specific enough that a focused FAB might be distracting compared to the primary + Invite button. -->
+</body></html>

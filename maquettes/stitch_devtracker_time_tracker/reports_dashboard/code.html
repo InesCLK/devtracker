@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-variant": "#333348",
+                      "secondary-container": "#6f00be",
+                      "tertiary-fixed-dim": "#ffb784",
+                      "surface-tint": "#d2bbff",
+                      "surface-bright": "#37374d",
+                      "on-surface-variant": "#ccc3d8",
+                      "tertiary": "#ffb784",
+                      "surface": "#111125",
+                      "tertiary-container": "#a15100",
+                      "error-container": "#93000a",
+                      "surface-container": "#1e1e32",
+                      "on-tertiary-fixed": "#301400",
+                      "secondary": "#ddb7ff",
+                      "surface-container-highest": "#333348",
+                      "surface-container-low": "#1a1a2e",
+                      "secondary-fixed": "#f0dbff",
+                      "background": "#111125",
+                      "on-secondary-fixed-variant": "#6900b3",
+                      "on-primary-fixed": "#25005a",
+                      "outline-variant": "#4a4455",
+                      "on-primary-fixed-variant": "#5a00c6",
+                      "secondary-fixed-dim": "#ddb7ff",
+                      "on-tertiary-fixed-variant": "#713700",
+                      "on-secondary-container": "#d6a9ff",
+                      "surface-container-high": "#28283d",
+                      "primary-fixed": "#eaddff",
+                      "on-background": "#e2e0fc",
+                      "on-surface": "#e2e0fc",
+                      "on-primary-container": "#ede0ff",
+                      "inverse-primary": "#732ee4",
+                      "on-secondary": "#490080",
+                      "primary": "#d2bbff",
+                      "inverse-on-surface": "#2f2e43",
+                      "error": "#ffb4ab",
+                      "primary-fixed-dim": "#d2bbff",
+                      "surface-dim": "#111125",
+                      "on-error": "#690005",
+                      "on-secondary-fixed": "#2c0051",
+                      "on-primary": "#3f008e",
+                      "on-tertiary-container": "#ffe0cd",
+                      "on-error-container": "#ffdad6",
+                      "surface-container-lowest": "#0c0c1f",
+                      "outline": "#958da1",
+                      "tertiary-fixed": "#ffdcc6",
+                      "primary-container": "#7c3aed",
+                      "on-tertiary": "#4f2500",
+                      "inverse-surface": "#e2e0fc"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "sidebar-width": "240px",
+                      "xl": "32px",
+                      "lg": "24px",
+                      "xs": "4px",
+                      "sm": "8px",
+                      "base": "4px",
+                      "md": "16px",
+                      "gutter": "16px"
+              },
+              "fontFamily": {
+                      "label-md": ["Inter"],
+                      "body-md": ["Inter"],
+                      "code": ["monospace"],
+                      "h1": ["Inter"],
+                      "display": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "h2": ["Inter"],
+                      "label-sm": ["Inter"]
+              },
+              "fontSize": {
+                      "label-md": ["13px", {"lineHeight": "18px", "fontWeight": "500"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "code": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                      "h1": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "display": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                      "body-lg": ["15px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "h2": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        body { background-color: #111125; color: #e2e0fc; -webkit-font-smoothing: antialiased; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .sidebar-active { background-color: #333348; border-left: 4px solid #d2bbff; color: #d2bbff; font-weight: 700; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .ghost-border { border: 1px solid #2D2D44; }
+    </style>
+</head>
+<body class="font-body-md text-body-md overflow-hidden">
+<!-- SideNavBar Shell -->
+<aside class="w-sidebar-width h-screen fixed left-0 top-0 border-r border-outline-variant bg-surface-dim flex flex-col py-lg z-50">
+<div class="px-lg mb-xl">
+<h1 class="font-h1 text-h1 font-black text-primary tracking-tight">DevTracker</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant opacity-60">Technical Workflow</p>
+</div>
+<nav class="flex-1 space-y-xs px-sm overflow-y-auto hide-scrollbar">
+<!-- Nav Mapping: Reports is active -->
+<a class="flex items-center gap-md px-4 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Overview</span>
+</a>
+<a class="flex items-center gap-md px-4 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">timer</span>
+<span class="font-label-md text-label-md">Timer</span>
+</a>
+<a class="flex items-center gap-md px-4 py-2 text-primary font-bold bg-surface-container-highest border-l-4 border-primary rounded-r-lg" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="font-label-md text-label-md">Reports</span>
+</a>
+<a class="flex items-center gap-md px-4 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">verified_user</span>
+<span class="font-label-md text-label-md">Approvals</span>
+</a>
+<a class="flex items-center gap-md px-4 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">folder</span>
+<span class="font-label-md text-label-md">Projects</span>
+</a>
+<a class="flex items-center gap-md px-4 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Clients</span>
+</a>
+<a class="flex items-center gap-md px-4 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-md text-label-md">Members</span>
+</a>
+<a class="flex items-center gap-md px-4 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-md text-label-md">Billable rates</span>
+</a>
+<a class="flex items-center gap-md px-4 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-label-md text-label-md">Invoices</span>
+</a>
+</nav>
+<div class="px-sm mt-lg space-y-xs">
+<button class="w-full bg-primary-container text-on-primary-container font-label-md text-label-md py-sm rounded-lg mb-md flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined">add</span>
+                New Workspace
+            </button>
+<a class="flex items-center gap-md px-4 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+<a class="flex items-center gap-md px-4 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-label-md text-label-md">Help</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-sidebar-width min-h-screen bg-background">
+<!-- TopAppBar (Large) Shell -->
+<header class="sticky top-0 z-40 h-16 w-full px-lg flex items-center justify-between border-b border-outline-variant bg-surface-container">
+<div class="flex items-center gap-xl flex-1">
+<div class="flex items-center gap-sm bg-surface-container-lowest border border-outline-variant px-md py-xs rounded-lg w-64">
+<span class="material-symbols-outlined text-outline">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md font-body-md text-on-surface w-full p-0" placeholder="Search..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-lg">
+<div class="flex items-center gap-md">
+<span class="font-display text-h1 text-primary">0:00:00</span>
+<button class="bg-primary text-on-primary px-lg py-xs rounded-full flex items-center gap-xs font-label-md">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+                        Play
+                    </button>
+</div>
+<div class="flex items-center gap-md border-l border-outline-variant pl-lg">
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary transition-colors">folder</span>
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary transition-colors">sell</span>
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary transition-colors">monetization_on</span>
+</div>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A close-up portrait of a professional developer in a dark, moody tech environment. The subject is wearing a high-quality navy hoodie, with a focused yet calm expression. The background is softly blurred, showing the glowing bokeh of multiple high-resolution monitors with lines of code. Soft violet and deep navy lighting illuminate the scene, creating a professional and contemporary aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCddBnrJSbnrVtj0lJNqu7ysQyO_-swNB3rp_i7z0HPTgL3374fjPNixSKfa7BgwMShUCVojJ52uz8se11aW3uh_VEP1f0YxqiLQ8WvafJZ4VjW4PhkzD8eVi3zCoR39ABri1ZOyXpwNu5MWkyF4I6F6GhHdRgYtCS0oi7ifllGlJ6B8zxyHgRJ3FNmyLQJFVSAo80B0_XHiQIEKovWRRjyulcT4KjP9LqfLinSJqSWmWQW2SRy2Tmfr3U9D6QFdpeVZYLY_Z6Mci42"/>
+</div>
+</div>
+</header>
+<!-- Reports Canvas -->
+<div class="p-lg max-w-7xl mx-auto space-y-lg">
+<!-- Page Header -->
+<div class="flex items-center justify-between">
+<div>
+<h2 class="font-display text-display text-on-surface">Reports</h2>
+<p class="text-on-surface-variant font-body-md">Analyze your technical efficiency and time distribution.</p>
+</div>
+<div class="flex items-center gap-sm bg-surface-container-high border border-outline-variant px-md py-sm rounded-lg cursor-pointer hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-outline">chevron_left</span>
+<span class="font-label-md text-label-md px-md">Mar 11 — Mar 17</span>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</div>
+</div>
+<!-- Stats Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<div class="bg-surface-container ghost-border p-md rounded-xl space-y-xs">
+<span class="text-label-sm text-on-surface-variant uppercase tracking-widest">Total Tracked</span>
+<div class="text-display text-primary font-bold">24h 42m</div>
+<div class="flex items-center gap-xs text-error font-label-sm">
+<span class="material-symbols-outlined text-[14px]">trending_down</span>
+<span>4.2% from last week</span>
+</div>
+</div>
+<div class="bg-surface-container ghost-border p-md rounded-xl space-y-xs">
+<span class="text-label-sm text-on-surface-variant uppercase tracking-widest">Coding %</span>
+<div class="text-display text-secondary font-bold">68%</div>
+<div class="flex items-center gap-xs text-primary font-label-sm">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+<span>12% focus increase</span>
+</div>
+</div>
+<div class="bg-surface-container ghost-border p-md rounded-xl space-y-xs">
+<span class="text-label-sm text-on-surface-variant uppercase tracking-widest">Avg. Session</span>
+<div class="text-display text-on-surface font-bold">1h 15m</div>
+<div class="flex items-center gap-xs text-outline font-label-sm">
+<span class="material-symbols-outlined text-[14px]">history</span>
+<span>Stable performance</span>
+</div>
+</div>
+<div class="bg-surface-container ghost-border p-md rounded-xl space-y-xs">
+<span class="text-label-sm text-on-surface-variant uppercase tracking-widest">Sessions</span>
+<div class="text-display text-on-surface font-bold">32</div>
+<div class="flex items-center gap-xs text-primary font-label-sm">
+<span class="material-symbols-outlined text-[14px]">add</span>
+<span>5 new this week</span>
+</div>
+</div>
+</div>
+<!-- Bar Chart Card -->
+<div class="bg-surface-container ghost-border p-lg rounded-xl">
+<div class="flex items-center justify-between mb-xl">
+<h3 class="font-h2 text-h2 text-on-surface">Time Tracked</h3>
+<div class="flex items-center gap-md">
+<div class="flex items-center gap-xs">
+<div class="w-3 h-3 rounded-full bg-primary-container"></div>
+<span class="text-label-sm text-on-surface-variant">Focus Hours</span>
+</div>
+<span class="material-symbols-outlined text-outline cursor-pointer">more_vert</span>
+</div>
+</div>
+<!-- Simulated Bar Chart -->
+<div class="flex items-end justify-between h-48 w-full gap-lg px-md">
+<div class="flex flex-col items-center flex-1 gap-sm h-full justify-end">
+<div class="w-full bg-primary-container rounded-t-lg transition-all" style="height: 45%;"></div>
+<span class="text-label-sm text-on-surface-variant">Mon</span>
+</div>
+<div class="flex flex-col items-center flex-1 gap-sm h-full justify-end">
+<div class="w-full bg-primary-container rounded-t-lg transition-all" style="height: 75%;"></div>
+<span class="text-label-sm text-on-surface-variant">Tue</span>
+</div>
+<div class="flex flex-col items-center flex-1 gap-sm h-full justify-end">
+<div class="w-full bg-primary-container rounded-t-lg transition-all" style="height: 60%;"></div>
+<span class="text-label-sm text-on-surface-variant">Wed</span>
+</div>
+<div class="flex flex-col items-center flex-1 gap-sm h-full justify-end">
+<div class="w-full bg-primary-container rounded-t-lg transition-all" style="height: 85%;"></div>
+<span class="text-label-sm text-on-surface-variant">Thu</span>
+</div>
+<div class="flex flex-col items-center flex-1 gap-sm h-full justify-end">
+<div class="w-full bg-primary-container rounded-t-lg transition-all" style="height: 40%;"></div>
+<span class="text-label-sm text-on-surface-variant">Fri</span>
+</div>
+<div class="flex flex-col items-center flex-1 gap-sm h-full justify-end">
+<div class="w-full bg-primary-container/20 rounded-t-lg transition-all" style="height: 20%;"></div>
+<span class="text-label-sm text-on-surface-variant">Sat</span>
+</div>
+<div class="flex flex-col items-center flex-1 gap-sm h-full justify-end">
+<div class="w-full bg-primary-container/20 rounded-t-lg transition-all" style="height: 15%;"></div>
+<span class="text-label-sm text-on-surface-variant">Sun</span>
+</div>
+</div>
+</div>
+<!-- Distribution Section -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter">
+<!-- Donut Chart Column -->
+<div class="bg-surface-container ghost-border p-lg rounded-xl flex flex-col items-center">
+<div class="w-full text-left mb-xl">
+<h3 class="font-h2 text-h2 text-on-surface">Category Distribution</h3>
+</div>
+<!-- Simulated Donut Chart using SVG -->
+<div class="relative w-48 h-48 mb-md">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 36 36">
+<!-- Inactivity (Gray) -->
+<circle class="opacity-30" cx="18" cy="18" fill="transparent" r="16" stroke="#4a4455" stroke-dasharray="100 100" stroke-width="4"></circle>
+<!-- Communication (Pink) -->
+<circle cx="18" cy="18" fill="transparent" r="16" stroke="#ffb784" stroke-dasharray="85 100" stroke-width="4"></circle>
+<!-- Web (Blue) -->
+<circle cx="18" cy="18" fill="transparent" r="16" stroke="#732ee4" stroke-dasharray="70 100" stroke-width="4"></circle>
+<!-- Coding (Violet) -->
+<circle cx="18" cy="18" fill="transparent" r="16" stroke="#7c3aed" stroke-dasharray="68 100" stroke-width="4"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-h1 font-bold text-on-surface">68%</span>
+<span class="text-label-sm text-on-surface-variant">Coding</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-md w-full mt-lg">
+<div class="flex items-center gap-xs">
+<div class="w-2 h-2 rounded-full bg-primary-container"></div>
+<span class="text-label-sm text-on-surface-variant">Coding</span>
+</div>
+<div class="flex items-center gap-xs">
+<div class="w-2 h-2 rounded-full bg-inverse-primary"></div>
+<span class="text-label-sm text-on-surface-variant">Web</span>
+</div>
+<div class="flex items-center gap-xs">
+<div class="w-2 h-2 rounded-full bg-tertiary"></div>
+<span class="text-label-sm text-on-surface-variant">Communication</span>
+</div>
+<div class="flex items-center gap-xs">
+<div class="w-2 h-2 rounded-full bg-outline-variant"></div>
+<span class="text-label-sm text-on-surface-variant">Inactivity</span>
+</div>
+</div>
+</div>
+<!-- Breakdown Column -->
+<div class="bg-surface-container ghost-border p-lg rounded-xl">
+<h3 class="font-h2 text-h2 text-on-surface mb-xl">Breakdown</h3>
+<div class="space-y-md">
+<div class="flex items-center justify-between p-md bg-surface-container-low rounded-lg border border-outline-variant/30">
+<div class="flex items-center gap-md">
+<div class="w-1 h-8 rounded-full bg-primary-container"></div>
+<div>
+<p class="font-h2 text-h2 text-on-surface">Coding</p>
+<p class="text-label-sm text-on-surface-variant">VS Code, Terminal</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-h2 text-h2 text-primary">16h 20m</p>
+<p class="text-label-sm text-on-surface-variant">68.4%</p>
+</div>
+</div>
+<div class="flex items-center justify-between p-md bg-surface-container-low rounded-lg border border-outline-variant/30">
+<div class="flex items-center gap-md">
+<div class="w-1 h-8 rounded-full bg-inverse-primary"></div>
+<div>
+<p class="font-h2 text-h2 text-on-surface">Web Browsing</p>
+<p class="text-label-sm text-on-surface-variant">Docs, StackOverflow</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-h2 text-h2 text-on-surface">4h 15m</p>
+<p class="text-label-sm text-on-surface-variant">17.2%</p>
+</div>
+</div>
+<div class="flex items-center justify-between p-md bg-surface-container-low rounded-lg border border-outline-variant/30">
+<div class="flex items-center gap-md">
+<div class="w-1 h-8 rounded-full bg-tertiary"></div>
+<div>
+<p class="font-h2 text-h2 text-on-surface">Communication</p>
+<p class="text-label-sm text-on-surface-variant">Slack, Email</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-h2 text-h2 text-on-surface">2h 45m</p>
+<p class="text-label-sm text-on-surface-variant">10.8%</p>
+</div>
+</div>
+<div class="flex items-center justify-between p-md bg-surface-container-low rounded-lg border border-outline-variant/30">
+<div class="flex items-center gap-md">
+<div class="w-1 h-8 rounded-full bg-outline-variant"></div>
+<div>
+<p class="font-h2 text-h2 text-on-surface">Inactivity</p>
+<p class="text-label-sm text-on-surface-variant">Idle time detected</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-h2 text-h2 text-outline">1h 22m</p>
+<p class="text-label-sm text-on-surface-variant">3.6%</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bento Card: Top Projects (Extra Context) -->
+<div class="bg-surface-container-high border border-primary-container/30 p-lg rounded-xl">
+<div class="flex items-center justify-between mb-lg">
+<h3 class="font-h2 text-h2 text-on-surface">Project Efficiency</h3>
+<button class="text-primary font-label-md flex items-center gap-xs">
+                        View all projects
+                        <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+<div class="space-y-xs">
+<div class="flex items-center justify-between">
+<span class="text-label-sm text-on-surface-variant">Skyline E-commerce</span>
+<span class="text-label-sm text-primary">8h 12m</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary-container" style="width: 85%;"></div>
+</div>
+</div>
+<div class="space-y-xs">
+<div class="flex items-center justify-between">
+<span class="text-label-sm text-on-surface-variant">Mobile App CI/CD</span>
+<span class="text-label-sm text-secondary">5h 45m</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary-container" style="width: 60%;"></div>
+</div>
+</div>
+<div class="space-y-xs">
+<div class="flex items-center justify-between">
+<span class="text-label-sm text-on-surface-variant">Internal API Revamp</span>
+<span class="text-label-sm text-tertiary">3h 20m</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-tertiary-container" style="width: 35%;"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB Suppression Applied: No FAB on Report Page -->
+</body></html>

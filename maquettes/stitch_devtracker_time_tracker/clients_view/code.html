@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DevTracker - Clients</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111125;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary": "#ffb784",
+                      "outline": "#958da1",
+                      "on-tertiary-fixed": "#301400",
+                      "surface-container-high": "#28283d",
+                      "secondary-fixed": "#f0dbff",
+                      "on-secondary-container": "#d6a9ff",
+                      "on-error": "#690005",
+                      "on-surface-variant": "#ccc3d8",
+                      "on-surface": "#e2e0fc",
+                      "on-secondary": "#490080",
+                      "on-primary": "#3f008e",
+                      "surface-container-highest": "#333348",
+                      "surface-container": "#1e1e32",
+                      "surface": "#111125",
+                      "inverse-primary": "#732ee4",
+                      "on-primary-fixed": "#25005a",
+                      "surface-dim": "#111125",
+                      "primary-fixed": "#eaddff",
+                      "primary-container": "#7c3aed",
+                      "surface-tint": "#d2bbff",
+                      "inverse-surface": "#e2e0fc",
+                      "surface-bright": "#37374d",
+                      "secondary-container": "#6f00be",
+                      "on-tertiary-fixed-variant": "#713700",
+                      "tertiary-container": "#a15100",
+                      "surface-variant": "#333348",
+                      "on-tertiary": "#4f2500",
+                      "error": "#ffb4ab",
+                      "on-primary-container": "#ede0ff",
+                      "on-error-container": "#ffdad6",
+                      "background": "#111125",
+                      "inverse-on-surface": "#2f2e43",
+                      "surface-container-low": "#1a1a2e",
+                      "secondary-fixed-dim": "#ddb7ff",
+                      "error-container": "#93000a",
+                      "on-primary-fixed-variant": "#5a00c6",
+                      "surface-container-lowest": "#0c0c1f",
+                      "on-secondary-fixed-variant": "#6900b3",
+                      "on-secondary-fixed": "#2c0051",
+                      "tertiary-fixed-dim": "#ffb784",
+                      "outline-variant": "#4a4455",
+                      "primary": "#d2bbff",
+                      "primary-fixed-dim": "#d2bbff",
+                      "on-background": "#e2e0fc",
+                      "secondary": "#ddb7ff",
+                      "tertiary-fixed": "#ffdcc6",
+                      "on-tertiary-container": "#ffe0cd"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "sm": "8px",
+                      "md": "16px",
+                      "base": "4px",
+                      "sidebar-width": "240px",
+                      "xs": "4px",
+                      "xl": "32px",
+                      "lg": "24px",
+                      "gutter": "16px"
+              },
+              "fontFamily": {
+                      "body-lg": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "label-md": ["Inter"],
+                      "code": ["monospace"],
+                      "body-md": ["Inter"],
+                      "h2": ["Inter"],
+                      "h1": ["Inter"],
+                      "display": ["Inter"]
+              },
+              "fontSize": {
+                      "body-lg": ["15px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                      "label-md": ["13px", {"lineHeight": "18px", "fontWeight": "500"}],
+                      "code": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "h2": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                      "h1": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "display": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+      </script>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- Sidebar -->
+<nav class="w-sidebar-width h-screen fixed left-0 top-0 border-r border-outline-variant bg-surface-dim flex flex-col py-lg z-50">
+<div class="px-lg mb-xl">
+<h1 class="font-h1 text-h1 font-black text-primary tracking-tight">DevTracker</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Technical Workflow</p>
+</div>
+<div class="flex-grow space-y-base">
+<a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface px-4 py-2 transition-colors hover:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Overview</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface px-4 py-2 transition-colors hover:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined" data-icon="timer">timer</span>
+<span class="font-label-md text-label-md">Timer</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface px-4 py-2 transition-colors hover:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined" data-icon="bar_chart">bar_chart</span>
+<span class="font-label-md text-label-md">Reports</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface px-4 py-2 transition-colors hover:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+<span class="font-label-md text-label-md">Approvals</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface px-4 py-2 transition-colors hover:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined" data-icon="folder">folder</span>
+<span class="font-label-md text-label-md">Projects</span>
+</a>
+<!-- Active Tab: Clients -->
+<a class="flex items-center gap-md text-primary font-bold bg-surface-container-highest border-l-4 border-primary px-4 py-2" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-md text-label-md">Clients</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface px-4 py-2 transition-colors hover:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-md text-label-md">Members</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface px-4 py-2 transition-colors hover:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-label-md text-label-md">Billable rates</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface px-4 py-2 transition-colors hover:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="font-label-md text-label-md">Invoices</span>
+</a>
+</div>
+<div class="mt-auto px-lg">
+<button class="w-full py-sm bg-primary-container text-on-primary-container font-label-md rounded-lg flex items-center justify-center gap-sm hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                New Workspace
+            </button>
+</div>
+<div class="mt-lg border-t border-outline-variant pt-lg space-y-base">
+<a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface px-4 py-2 transition-colors hover:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface px-4 py-2 transition-colors hover:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-label-md text-label-md">Help</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="ml-sidebar-width min-h-screen flex flex-col bg-surface">
+<!-- Top Sticky Timer Bar (TopAppBar) -->
+<header class="sticky top-0 z-40 h-16 w-full border-b border-outline-variant bg-surface-container flex items-center justify-between px-lg">
+<div class="flex items-center gap-lg">
+<div class="relative">
+<span class="absolute left-md top-1/2 -translate-y-1/2 text-on-surface-variant material-symbols-outlined" data-icon="search">search</span>
+<input class="bg-surface-container-lowest border border-outline-variant rounded-xl pl-10 pr-md py-1.5 font-body-md text-body-md focus:outline-none focus:ring-1 focus:ring-primary w-64 text-on-surface" placeholder="Search tasks or projects..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-lg">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-outline" data-icon="folder">folder</span>
+<span class="material-symbols-outlined text-outline" data-icon="sell">sell</span>
+<span class="material-symbols-outlined text-outline" data-icon="monetization_on">monetization_on</span>
+</div>
+<div class="h-8 w-[1px] bg-outline-variant"></div>
+<div class="flex items-center gap-md">
+<span class="font-h2 text-h2 font-code tracking-wider text-primary">0:00:00</span>
+<button class="bg-primary-container text-on-primary-container px-lg py-1.5 rounded-full font-label-md flex items-center gap-xs hover:scale-95 transition-transform active:opacity-80">
+<span class="material-symbols-outlined" data-icon="play_arrow" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+                        Play
+                    </button>
+</div>
+<img alt="User Avatar" class="w-8 h-8 rounded-full border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxZ6hc9d-epHAHzhk-0BXqifICPWw9oWCkO0ouTVTg_wQlG3ec6CJ4g6DQVbQ_pCaCItoLp9FQlyyNjxSOf1jefd5Y1lMR998LuKGJ0tyD1yW07SahzfYp7MZ6zH464FpDiWp88pRHiGTYExJnJIeC5GNTOF4XICnnp4JDPaYGu1Vxu6es22doLUUIsxZKcwWs03kxEoLc37dqMglShDf6C1OhNCvul1i5OtTVV4DJ9vJvjPOGmjwldhdtF84O8W1NV-Hlg2vVuhDM"/>
+</div>
+</header>
+<!-- Clients Content -->
+<div class="p-lg">
+<div class="flex items-center justify-between mb-xl">
+<div>
+<h2 class="font-h1 text-h1 text-on-surface">Clients</h2>
+<p class="text-on-surface-variant font-body-md">Manage your active and archived business partnerships.</p>
+</div>
+<button class="bg-primary-container text-on-primary-container px-lg py-md rounded-xl font-label-md flex items-center gap-sm hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined" data-icon="person_add">person_add</span>
+                    + New client
+                </button>
+</div>
+<!-- Filters & Search -->
+<div class="flex items-center gap-md mb-lg">
+<div class="relative">
+<select class="appearance-none bg-surface-container border border-outline-variant text-on-surface font-label-md px-lg py-md pr-10 rounded-xl focus:outline-none focus:ring-1 focus:ring-primary">
+<option>Active clients</option>
+<option>Archived clients</option>
+<option>All clients</option>
+</select>
+<span class="material-symbols-outlined absolute right-md top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant" data-icon="expand_more">expand_more</span>
+</div>
+<div class="relative flex-grow max-w-md">
+<span class="absolute left-md top-1/2 -translate-y-1/2 text-on-surface-variant material-symbols-outlined" data-icon="filter_list">filter_list</span>
+<input class="w-full bg-surface-container border border-outline-variant rounded-xl pl-10 pr-md py-md font-body-md text-body-md focus:outline-none focus:ring-1 focus:ring-primary text-on-surface" placeholder="Filter by client name..." type="text"/>
+</div>
+</div>
+<!-- Client List (Table-like Grid) -->
+<div class="bg-surface-container border border-outline-variant rounded-xl overflow-hidden">
+<div class="grid grid-cols-12 gap-md px-lg py-md border-b border-outline-variant bg-surface-container-high">
+<div class="col-span-5 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Client Name</div>
+<div class="col-span-3 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Projects</div>
+<div class="col-span-3 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Total Tracked Time</div>
+<div class="col-span-1"></div>
+</div>
+<!-- Client Row 1 -->
+<div class="grid grid-cols-12 gap-md px-lg py-md items-center hover:bg-surface-container-highest transition-colors border-b border-outline-variant">
+<div class="col-span-5 flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center border border-primary/30">
+<span class="text-primary font-bold">NS</span>
+</div>
+<div>
+<p class="font-h2 text-h2 text-on-surface">Nexus Systems</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">B2B SaaS Infrastructure</p>
+</div>
+</div>
+<div class="col-span-3">
+<span class="bg-surface-container-highest border border-outline-variant px-md py-xs rounded-full font-label-md text-on-surface">4 Projects</span>
+</div>
+<div class="col-span-3">
+<span class="font-code text-on-surface font-bold">142:45:12</span>
+</div>
+<div class="col-span-1 flex justify-end">
+<button class="p-sm text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Client Row 2 -->
+<div class="grid grid-cols-12 gap-md px-lg py-md items-center hover:bg-surface-container-highest transition-colors border-b border-outline-variant">
+<div class="col-span-5 flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-tertiary/20 flex items-center justify-center border border-tertiary/30">
+<span class="text-tertiary font-bold">AL</span>
+</div>
+<div>
+<p class="font-h2 text-h2 text-on-surface">Aether Labs</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Blockchain Development</p>
+</div>
+</div>
+<div class="col-span-3">
+<span class="bg-surface-container-highest border border-outline-variant px-md py-xs rounded-full font-label-md text-on-surface">12 Projects</span>
+</div>
+<div class="col-span-3">
+<span class="font-code text-on-surface font-bold">894:12:00</span>
+</div>
+<div class="col-span-1 flex justify-end">
+<button class="p-sm text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Client Row 3 -->
+<div class="grid grid-cols-12 gap-md px-lg py-md items-center hover:bg-surface-container-highest transition-colors border-b border-outline-variant">
+<div class="col-span-5 flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-secondary/20 flex items-center justify-center border border-secondary/30">
+<span class="text-secondary font-bold">VV</span>
+</div>
+<div>
+<p class="font-h2 text-h2 text-on-surface">Velo Ventures</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Venture Capital &amp; Portfolio</p>
+</div>
+</div>
+<div class="col-span-3">
+<span class="bg-surface-container-highest border border-outline-variant px-md py-xs rounded-full font-label-md text-on-surface">2 Projects</span>
+</div>
+<div class="col-span-3">
+<span class="font-code text-on-surface font-bold">24:30:00</span>
+</div>
+<div class="col-span-1 flex justify-end">
+<button class="p-sm text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Client Row 4 -->
+<div class="grid grid-cols-12 gap-md px-lg py-md items-center hover:bg-surface-container-highest transition-colors">
+<div class="col-span-5 flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-error/20 flex items-center justify-center border border-error/30">
+<span class="text-error font-bold">QR</span>
+</div>
+<div>
+<p class="font-h2 text-h2 text-on-surface">Quantum Robotics</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Automated Manufacturing</p>
+</div>
+</div>
+<div class="col-span-3">
+<span class="bg-surface-container-highest border border-outline-variant px-md py-xs rounded-full font-label-md text-on-surface">7 Projects</span>
+</div>
+<div class="col-span-3">
+<span class="font-code text-on-surface font-bold">312:05:44</span>
+</div>
+<div class="col-span-1 flex justify-end">
+<button class="p-sm text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Bento Stats Summary Section -->
+<div class="grid grid-cols-3 gap-lg mt-xl">
+<div class="bg-surface-container-low border border-outline-variant p-lg rounded-xl flex flex-col justify-between">
+<div>
+<p class="text-on-surface-variant font-label-md uppercase mb-xs">Active Relationships</p>
+<h3 class="text-display font-display text-primary">24</h3>
+</div>
+<div class="flex items-center gap-xs text-secondary font-label-sm mt-md">
+<span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span>
+<span>+2 from last month</span>
+</div>
+</div>
+<div class="bg-surface-container-low border border-outline-variant p-lg rounded-xl flex flex-col justify-between">
+<div>
+<p class="text-on-surface-variant font-label-md uppercase mb-xs">Average Billable Rate</p>
+<h3 class="text-display font-display text-on-surface">$165<span class="text-h2 text-on-surface-variant">/hr</span></h3>
+</div>
+<div class="flex items-center gap-xs text-on-surface-variant font-label-sm mt-md">
+<span class="material-symbols-outlined text-sm" data-icon="info">info</span>
+<span>Weighted across all projects</span>
+</div>
+</div>
+<div class="bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden relative">
+<img class="absolute inset-0 w-full h-full object-cover opacity-20 grayscale" data-alt="A dark and moody architectural shot of a modern office space with clean lines, glass walls, and a monochromatic blue and violet color scheme. The lighting is low-key and dramatic, emphasizing the corporate but creative atmosphere of a high-tech engineering firm. Minimalist furniture is visible in the distance, conveying a sense of organized, professional focus." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNYWha5CLVecDYcOmTWQmrZOTUAdkFb0SL1d7HVJXqW56zMmnzjhKW2CyPIbGGYN6VjRfCrTnN25HG3yIG7dFXSeu-OgYGdsmIcnl7p90ed_s-tWcDOWPjY6yzsnNfTCft3NEloupWIAVJrYQMpV4v2ACfrdv2PRx2VsHnJKJP2yq_8oGo034FCgL6RDhiwBEWP1ttGTFFXctYmxRwBF4rMvZ1UJOyejNBtZLSyWKIlSsmtVuv6O41qbqn9UYkzGW3a5a38QmhWKCw"/>
+<div class="relative p-lg h-full flex flex-col justify-between bg-gradient-to-t from-surface-container-low to-transparent">
+<div>
+<p class="text-on-surface font-label-md uppercase mb-xs">Top Performer</p>
+<h3 class="text-h1 font-h1 text-secondary">Aether Labs</h3>
+</div>
+<p class="text-on-surface-variant font-label-sm">Contributing 42% of total revenue this quarter.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Sticky Bottom Footer Timer for focused context (Task-specific) -->
+<footer class="mt-auto border-t border-outline-variant bg-surface-container-lowest p-md flex items-center justify-between">
+<div class="flex items-center gap-md">
+<div class="w-2 h-2 rounded-full bg-secondary animate-pulse"></div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface">Client: Nexus Systems</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Project: API Architecture Redesign</p>
+</div>
+</div>
+<div class="flex items-center gap-xl">
+<div class="text-right">
+<p class="font-label-sm text-label-sm text-on-surface-variant">Current Session</p>
+<p class="font-h2 text-h2 font-code text-on-surface">04:22:15</p>
+</div>
+<div class="flex items-center gap-sm">
+<button class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-on-surface" data-icon="pause">pause</span>
+</button>
+<button class="w-12 h-12 rounded-full bg-error text-on-error flex items-center justify-center hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined" data-icon="stop" style="font-variation-settings: 'FILL' 1;">stop</span>
+</button>
+</div>
+</div>
+</footer>
+</main>
+</body></html>

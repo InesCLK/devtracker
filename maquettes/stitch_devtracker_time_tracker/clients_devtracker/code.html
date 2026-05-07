@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "tertiary-container": "#a15100",
+                  "on-error": "#690005",
+                  "primary-container": "#7c3aed",
+                  "inverse-surface": "#e2e0fc",
+                  "inverse-primary": "#732ee4",
+                  "outline-variant": "#4a4455",
+                  "primary": "#d2bbff",
+                  "background": "#111125",
+                  "surface-container-low": "#1a1a2e",
+                  "primary-fixed-dim": "#d2bbff",
+                  "on-surface-variant": "#ccc3d8",
+                  "on-primary-container": "#ede0ff",
+                  "tertiary-fixed-dim": "#ffb784",
+                  "on-tertiary-fixed": "#301400",
+                  "surface-dim": "#111125",
+                  "on-primary": "#3f008e",
+                  "error-container": "#93000a",
+                  "error": "#ffb4ab",
+                  "secondary-container": "#6f00be",
+                  "on-primary-fixed": "#25005a",
+                  "surface-container-lowest": "#0c0c1f",
+                  "secondary-fixed-dim": "#ddb7ff",
+                  "on-tertiary-fixed-variant": "#713700",
+                  "on-primary-fixed-variant": "#5a00c6",
+                  "surface-bright": "#37374d",
+                  "on-secondary-container": "#d6a9ff",
+                  "tertiary-fixed": "#ffdcc6",
+                  "surface-container-highest": "#333348",
+                  "on-error-container": "#ffdad6",
+                  "on-secondary-fixed-variant": "#6900b3",
+                  "surface-tint": "#d2bbff",
+                  "on-secondary-fixed": "#2c0051",
+                  "inverse-on-surface": "#2f2e43",
+                  "on-background": "#e2e0fc",
+                  "secondary-fixed": "#f0dbff",
+                  "on-tertiary": "#4f2500",
+                  "surface-variant": "#333348",
+                  "outline": "#958da1",
+                  "surface": "#111125",
+                  "on-tertiary-container": "#ffe0cd",
+                  "surface-container-high": "#28283d",
+                  "surface-container": "#1e1e32",
+                  "on-surface": "#e2e0fc",
+                  "secondary": "#ddb7ff",
+                  "tertiary": "#ffb784",
+                  "primary-fixed": "#eaddff",
+                  "on-secondary": "#490080"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.125rem",
+                  "lg": "0.25rem",
+                  "xl": "0.5rem",
+                  "full": "0.75rem"
+          },
+          "spacing": {
+                  "sidebar-width": "240px",
+                  "sm": "8px",
+                  "xs": "4px",
+                  "gutter": "16px",
+                  "lg": "24px",
+                  "xl": "32px",
+                  "md": "16px",
+                  "base": "4px"
+          },
+          "fontFamily": {
+                  "display": ["Inter"],
+                  "body-lg": ["Inter"],
+                  "body-md": ["Inter"],
+                  "code": ["monospace"],
+                  "label-md": ["Inter"],
+                  "label-sm": ["Inter"],
+                  "h2": ["Inter"],
+                  "h1": ["Inter"]
+          },
+          "fontSize": {
+                  "display": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                  "body-lg": ["15px", {"lineHeight": "24px", "fontWeight": "400"}],
+                  "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                  "code": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                  "label-md": ["13px", {"lineHeight": "18px", "fontWeight": "500"}],
+                  "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                  "h2": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                  "h1": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      line-height: 1;
+      text-transform: none;
+      letter-spacing: normal;
+      word-wrap: normal;
+      white-space: nowrap;
+      direction: ltr;
+    }
+    body {
+      background-color: #111125;
+      color: #e2e0fc;
+      font-family: 'Inter', sans-serif;
+    }
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="flex min-h-screen">
+<!-- SideNavBar -->
+<aside class="w-sidebar-width h-screen fixed left-0 top-0 border-r border-outline-variant bg-surface-dim flex flex-col py-lg z-50">
+<div class="px-lg mb-xl">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 bg-primary-container rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container text-[20px]" data-icon="terminal">terminal</span>
+</div>
+<span class="font-h1 text-h1 font-black text-primary tracking-tight">DevTracker</span>
+</div>
+<p class="text-label-sm text-on-surface-variant mt-xs">Technical Workflow</p>
+</div>
+<nav class="flex-1 overflow-y-auto hide-scrollbar px-md space-y-xs">
+<a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface px-4 py-2 transition-colors hover:bg-surface-container-high rounded" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-sm">Overview</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface px-4 py-2 transition-colors hover:bg-surface-container-high rounded" href="#">
+<span class="material-symbols-outlined" data-icon="timer">timer</span>
+<span class="font-label-sm">Timer</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface px-4 py-2 transition-colors hover:bg-surface-container-high rounded" href="#">
+<span class="material-symbols-outlined" data-icon="bar_chart">bar_chart</span>
+<span class="font-label-sm">Reports</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface px-4 py-2 transition-colors hover:bg-surface-container-high rounded" href="#">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+<span class="font-label-sm">Approvals</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface px-4 py-2 transition-colors hover:bg-surface-container-high rounded" href="#">
+<span class="material-symbols-outlined" data-icon="folder">folder</span>
+<span class="font-label-sm">Projects</span>
+</a>
+<!-- Active Tab: Clients -->
+<a class="flex items-center gap-md text-primary font-bold bg-surface-container-highest border-l-4 border-primary px-4 py-2" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-sm">Clients</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface px-4 py-2 transition-colors hover:bg-surface-container-high rounded" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-sm">Members</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface px-4 py-2 transition-colors hover:bg-surface-container-high rounded" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-label-sm">Billable rates</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface px-4 py-2 transition-colors hover:bg-surface-container-high rounded" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="font-label-sm">Invoices</span>
+</a>
+</nav>
+<div class="mt-auto px-md pt-lg border-t border-outline-variant space-y-xs">
+<button class="w-full mb-lg py-sm px-md bg-primary-container text-on-primary-container rounded-xl font-label-md flex items-center justify-center gap-xs hover:opacity-90 transition-all">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+        New Workspace
+      </button>
+<a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface px-4 py-2 transition-colors hover:bg-surface-container-high rounded" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-sm">Settings</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface px-4 py-2 transition-colors hover:bg-surface-container-high rounded" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-label-sm">Help</span>
+</a>
+</div>
+</aside>
+<!-- Content Area -->
+<main class="ml-sidebar-width flex-1 flex flex-col min-h-screen">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 h-16 w-full px-lg bg-surface-container border-b border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-md flex-1">
+<div class="relative max-w-md w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]" data-icon="search">search</span>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg py-2 pl-10 pr-4 text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary transition-colors" placeholder="Search clients..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-lg">
+<div class="flex items-center gap-md">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary" data-icon="folder">folder</span>
+<span class="material-symbols-outlined text-primary" data-icon="sell">sell</span>
+<span class="material-symbols-outlined text-primary" data-icon="monetization_on">monetization_on</span>
+</div>
+<div class="h-8 w-px bg-outline-variant"></div>
+<div class="flex items-center gap-sm">
+<span class="font-code text-primary font-bold">0:00:00</span>
+<button class="bg-primary text-on-primary p-1 rounded-full flex items-center justify-center hover:scale-105 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[20px]" data-icon="play_arrow" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</div>
+</div>
+<img alt="User Avatar" class="w-8 h-8 rounded-full border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBYhYCWHQMe1oMFvjZkl7viYoJ76QMQvsfK3oVVddvpvcIOv7jHke7GCN1ZnI3rFFbQ5rBORuD0tAhAFLbBZYTpgTyEGAxcYPg4R0D-jBw3FluLSkPmZEgRaeHpOAAUX5AgYWUFIxRIwHGp_5f02jYgG03t2ZM09ARzcXnhcJLuKJiwlsnCoDdmiCdkLHK8O1c_Ew0GHhRmUds68btKq9RgXbhpqiIYoP7_eGaiZxBkh2-PxKELfjxYX38S3_cSi2-XlNhgEiTCgtM"/>
+</div>
+</header>
+<div class="p-lg space-y-lg">
+<!-- Header & Action -->
+<div class="flex items-end justify-between">
+<div>
+<h1 class="font-display text-display text-on-surface">Clients</h1>
+<p class="text-body-md text-on-surface-variant">Manage and organize your client partnerships</p>
+</div>
+<button class="bg-primary-container text-on-primary-container px-lg py-sm rounded-xl font-label-md flex items-center gap-sm hover:opacity-90 transition-all">
+<span class="material-symbols-outlined text-[20px]" data-icon="add">add</span>
+          + New client
+        </button>
+</div>
+<!-- Controls -->
+<div class="flex items-center gap-md">
+<div class="relative">
+<select class="appearance-none bg-surface-container border border-outline-variant rounded-lg py-2 pl-4 pr-10 text-body-md text-on-surface focus:outline-none focus:border-primary transition-colors">
+<option>Show active</option>
+<option>Show archived</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+<!-- Main Content Grid -->
+<div class="grid grid-cols-12 gap-lg">
+<!-- Data Table (Left 8 cols) -->
+<section class="col-span-12 lg:col-span-8">
+<div class="bg-surface-container rounded-xl border border-outline-variant overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-high border-b border-outline-variant">
+<th class="px-lg py-md font-label-sm text-on-surface-variant uppercase tracking-wider">Client name</th>
+<th class="px-lg py-md font-label-sm text-on-surface-variant uppercase tracking-wider">Projects</th>
+<th class="px-lg py-md font-label-sm text-on-surface-variant uppercase tracking-wider text-right">Total tracked time</th>
+<th class="px-lg py-md font-label-sm text-on-surface-variant uppercase tracking-wider text-right"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-highest transition-colors cursor-pointer group">
+<td class="px-lg py-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded bg-secondary-container/20 flex items-center justify-center border border-secondary-container/30">
+<span class="material-symbols-outlined text-secondary" data-icon="corporate_fare">corporate_fare</span>
+</div>
+<div>
+<p class="font-label-md text-on-surface">Starlight Systems</p>
+<p class="text-label-sm text-on-surface-variant">Active partnership</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="bg-surface-container-highest text-on-surface-variant px-sm py-xs rounded font-label-sm">3 projects</span>
+</td>
+<td class="px-lg py-md text-right font-code text-on-surface">124:40:00</td>
+<td class="px-lg py-md text-right">
+<button class="text-on-surface-variant opacity-0 group-hover:opacity-100 hover:text-primary transition-all">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-highest transition-colors cursor-pointer group">
+<td class="px-lg py-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded bg-tertiary-container/20 flex items-center justify-center border border-tertiary-container/30">
+<span class="material-symbols-outlined text-tertiary" data-icon="hub">hub</span>
+</div>
+<div>
+<p class="font-label-md text-on-surface">Nexus Corp</p>
+<p class="text-label-sm text-on-surface-variant">Enterprise account</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="bg-surface-container-highest text-on-surface-variant px-sm py-xs rounded font-label-sm">8 projects</span>
+</td>
+<td class="px-lg py-md text-right font-code text-on-surface">312:15:20</td>
+<td class="px-lg py-md text-right">
+<button class="text-on-surface-variant opacity-0 group-hover:opacity-100 hover:text-primary transition-all">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-highest transition-colors cursor-pointer group">
+<td class="px-lg py-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded bg-primary-container/20 flex items-center justify-center border border-primary-container/30">
+<span class="material-symbols-outlined text-primary" data-icon="vertex">change_history</span>
+</div>
+<div>
+<p class="font-label-md text-on-surface">Vertex Solutions</p>
+<p class="text-label-sm text-on-surface-variant">Cloud infrastructure</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="bg-surface-container-highest text-on-surface-variant px-sm py-xs rounded font-label-sm">5 projects</span>
+</td>
+<td class="px-lg py-md text-right font-code text-on-surface">89:10:45</td>
+<td class="px-lg py-md text-right">
+<button class="text-on-surface-variant opacity-0 group-hover:opacity-100 hover:text-primary transition-all">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Stats & Info (Right 4 cols) -->
+<aside class="col-span-12 lg:col-span-4 space-y-lg">
+<div class="bg-surface-container-low p-lg border border-outline-variant rounded-xl relative overflow-hidden">
+<div class="relative z-10">
+<h3 class="font-h2 text-h2 text-on-surface mb-sm">Overview</h3>
+<div class="space-y-md">
+<div class="flex justify-between items-center py-sm border-b border-outline-variant/30">
+<span class="text-label-md text-on-surface-variant">Active Clients</span>
+<span class="text-h2 text-primary font-bold">12</span>
+</div>
+<div class="flex justify-between items-center py-sm border-b border-outline-variant/30">
+<span class="text-label-md text-on-surface-variant">Total Hours</span>
+<span class="font-code text-on-surface">526.1h</span>
+</div>
+<div class="flex justify-between items-center py-sm">
+<span class="text-label-md text-on-surface-variant">New this month</span>
+<span class="text-h2 text-secondary font-bold">2</span>
+</div>
+</div>
+</div>
+<div class="absolute -right-4 -bottom-4 opacity-5 rotate-12">
+<span class="material-symbols-outlined text-[120px]" data-icon="monitoring">monitoring</span>
+</div>
+</div>
+<!-- Empty State (Demonstration of layout if list was empty) -->
+<div class="bg-surface-container-lowest border border-dashed border-outline-variant p-xl rounded-xl flex flex-col items-center text-center">
+<div class="w-32 h-32 mb-lg relative">
+<!-- Geometric Illustration -->
+<svg class="w-full h-full text-primary-container/20" viewbox="0 0 100 100">
+<rect class="opacity-50" fill="none" height="40" stroke="currentColor" stroke-width="1" width="40" x="20" y="20"></rect>
+<circle cx="60" cy="60" fill="none" r="30" stroke="currentColor" stroke-width="1"></circle>
+<path d="M10 90 L90 10" stroke="currentColor" stroke-dasharray="2 2" stroke-width="0.5"></path>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-[48px] text-primary" data-icon="person_add">person_add</span>
+</div>
+</div>
+<h3 class="text-h1 font-bold text-on-surface mb-xs">Create your first client</h3>
+<p class="text-body-md text-on-surface-variant max-w-[240px] mb-lg">
+              Organize your time tracking by assigning projects and tasks to specific clients.
+            </p>
+<button class="bg-primary text-on-primary px-lg py-sm rounded-lg font-label-md hover:scale-[1.02] transition-all">
+              Create a client
+            </button>
+</div>
+</aside>
+</div>
+</div>
+<!-- Background Decoration for Style Alignment -->
+<div class="fixed inset-0 pointer-events-none -z-10 opacity-20">
+<div class="absolute top-0 right-0 w-[500px] h-[500px] bg-primary rounded-full blur-[160px] translate-x-1/2 -translate-y-1/2"></div>
+<div class="absolute bottom-0 left-sidebar-width w-[400px] h-[400px] bg-secondary rounded-full blur-[160px] -translate-x-1/2 translate-y-1/2"></div>
+</div>
+</main>
+<!-- Illustration for Empty State Reference in data-alt as requested -->
+<img alt="Empty State Art" class="hidden" data-alt="A sophisticated minimalist geometric illustration for a technical dashboard interface. The composition features translucent, overlapping violet and neon blue wireframe cubes and spheres arranged in an asymmetric, floating pattern against a deep ink-black background. Sharp, fine lines and subtle light-bleed effects create a high-tech, futuristic aesthetic. The lighting is low-key with intense accent glows at the intersections of shapes, conveying a mood of organized data and architectural precision in a professional software development environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIrkL-O7a0MwYDstYUddr4LtTMwFyWrCPR-F_0xWTUleENysWm76vm9MSGJgVStBbTo14zT5-e2VH46r4YWARRFMr2USx7SFnTq_9L6BQqDHOdaZGWNblZ8TC4LZXxabC1h8IOt-9jQ-pMeXSOQMBt6Z23akXZhGAtQd_e5no55PVZxB7N4vlDe3vvG1dpQC16ozkU4Fpe0ZqEhTy95XEit0lpShzP2lfYHtHfc8Bv4-IAsl2QUB-6DJUGOi9WjTQzJCA-7AzeMYQE"/>
+</body></html>

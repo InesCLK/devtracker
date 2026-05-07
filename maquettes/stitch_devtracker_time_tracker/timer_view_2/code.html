@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-container": "#ede0ff",
+                    "surface-container-highest": "#333348",
+                    "on-error": "#690005",
+                    "error-container": "#93000a",
+                    "surface": "#111125",
+                    "on-primary-fixed": "#25005a",
+                    "surface-tint": "#d2bbff",
+                    "on-primary": "#3f008e",
+                    "tertiary-container": "#a15100",
+                    "on-secondary-fixed": "#2c0051",
+                    "on-primary-fixed-variant": "#5a00c6",
+                    "surface-variant": "#333348",
+                    "secondary": "#ddb7ff",
+                    "on-tertiary-container": "#ffe0cd",
+                    "surface-container-lowest": "#0c0c1f",
+                    "on-secondary-container": "#d6a9ff",
+                    "surface-bright": "#37374d",
+                    "primary-container": "#7c3aed",
+                    "inverse-on-surface": "#2f2e43",
+                    "surface-container-low": "#1a1a2e",
+                    "on-secondary-fixed-variant": "#6900b3",
+                    "background": "#111125",
+                    "primary-fixed": "#eaddff",
+                    "surface-dim": "#111125",
+                    "error": "#ffb4ab",
+                    "tertiary-fixed": "#ffdcc6",
+                    "on-tertiary-fixed-variant": "#713700",
+                    "surface-container-high": "#28283d",
+                    "surface-container": "#1e1e32",
+                    "on-tertiary": "#4f2500",
+                    "tertiary-fixed-dim": "#ffb784",
+                    "secondary-fixed": "#f0dbff",
+                    "on-surface": "#e2e0fc",
+                    "on-secondary": "#490080",
+                    "on-error-container": "#ffdad6",
+                    "secondary-fixed-dim": "#ddb7ff",
+                    "inverse-primary": "#732ee4",
+                    "primary": "#d2bbff",
+                    "outline": "#958da1",
+                    "outline-variant": "#4a4455",
+                    "on-tertiary-fixed": "#301400",
+                    "inverse-surface": "#e2e0fc",
+                    "tertiary": "#ffb784",
+                    "secondary-container": "#6f00be",
+                    "on-surface-variant": "#ccc3d8",
+                    "on-background": "#e2e0fc",
+                    "primary-fixed-dim": "#d2bbff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "base": "4px",
+                    "sidebar-width": "240px",
+                    "md": "16px",
+                    "sm": "8px",
+                    "lg": "24px",
+                    "xl": "32px",
+                    "gutter": "16px",
+                    "xs": "4px"
+            },
+            "fontFamily": {
+                    "h2": ["Inter"],
+                    "code": ["monospace"],
+                    "body-md": ["Inter"],
+                    "display": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "h1": ["Inter"],
+                    "label-md": ["Inter"]
+            },
+            "fontSize": {
+                    "h2": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "code": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "display": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "body-lg": ["15px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "h1": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-md": ["13px", {"lineHeight": "18px", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #4a4455; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #7c3aed; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md selection:bg-primary-container selection:text-on-primary-container">
+<!-- Fixed SideNavBar -->
+<aside class="w-sidebar-width h-screen fixed left-0 top-0 border-r border-outline-variant bg-surface-dim flex flex-col py-lg z-50">
+<div class="px-lg mb-xl">
+<h1 class="font-h1 text-h1 font-black text-primary tracking-tight">DevTracker</h1>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Technical Workflow</p>
+</div>
+<nav class="flex-1 px-sm space-y-xs overflow-y-auto">
+<a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface px-4 py-2 transition-colors hover:bg-surface-container-high group rounded-lg" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md">Overview</span>
+</a>
+<a class="flex items-center gap-md text-primary font-bold bg-surface-container-highest border-l-4 border-primary px-4 py-2 rounded-r-lg" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">timer</span>
+<span class="font-label-md">Timer</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface px-4 py-2 transition-colors hover:bg-surface-container-high group rounded-lg" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="font-label-md">Reports</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface px-4 py-2 transition-colors hover:bg-surface-container-high group rounded-lg" href="#">
+<span class="material-symbols-outlined">verified_user</span>
+<span class="font-label-md">Approvals</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface px-4 py-2 transition-colors hover:bg-surface-container-high group rounded-lg" href="#">
+<span class="material-symbols-outlined">folder</span>
+<span class="font-label-md">Projects</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface px-4 py-2 transition-colors hover:bg-surface-container-high group rounded-lg" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md">Clients</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface px-4 py-2 transition-colors hover:bg-surface-container-high group rounded-lg" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-md">Members</span>
+</a>
+</nav>
+<div class="mt-auto px-sm space-y-xs">
+<button class="w-full mb-md py-sm px-md bg-primary-container text-on-primary-container rounded-lg font-label-md flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined">add</span>
+                New Workspace
+            </button>
+<a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface px-4 py-2 transition-colors hover:bg-surface-container-high group rounded-lg" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md">Settings</span>
+</a>
+<div class="flex items-center gap-md px-4 py-2 mt-md">
+<img alt="DevTracker User Profile" class="w-8 h-8 rounded-full border border-outline-variant object-cover" data-alt="A professional headshot of a software engineer in a dark workspace environment. The lighting is low and moody, reflecting a dark-mode UI aesthetic with cool blue and violet undertones. The background shows hints of multiple monitors and mechanical keyboard setups, emphasizing a deep work technical atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5paf51eJZJ-5n5b5E2Av8_b9hUuaBqAtJN4OjUMDQaOBUpXgqyR-Ds9KWkdE1USz3h_u_jZZ3pNtx8Y0bFHfcM3wBg8B_pN5XRhJqBiMHefd1u_7kuw0RtxUXFTtVnDMBrDHLr56V83ArH6gIdNkazm9cybsDichrTXiKKu3macOcQUkxtVp3e4vzrp8FHmuuEh-s41q-_dB4mWbjqwDuJJJXO5Rj3BGU4AY-5B9hj3rchPDdK5V1AP2KUasdNmwQT18UtfvBJYDe"/>
+<div class="overflow-hidden">
+<p class="text-label-md font-bold truncate">Alex Chen</p>
+<p class="text-label-sm text-on-surface-variant truncate">Lead Developer</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-sidebar-width flex flex-col min-h-screen">
+<!-- TopAppBar (Timer Bar) -->
+<header class="sticky top-0 z-40 bg-surface-container-high border-b border-outline-variant h-16 flex items-center justify-between px-lg backdrop-blur-sm bg-opacity-90">
+<div class="flex items-center gap-lg flex-1">
+<div class="relative w-96">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-xl pl-10 pr-4 py-1.5 text-body-md focus:border-primary focus:ring-0 transition-all outline-none" placeholder="Search tasks, projects, or tags..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="flex items-center bg-surface-container-lowest border border-outline-variant rounded-xl p-1 gap-2">
+<div class="px-4 flex items-center gap-2 border-r border-outline-variant mr-1">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="font-code text-primary font-bold text-lg tracking-widest">0:42:15</span>
+</div>
+<div class="px-2">
+<p class="text-label-sm font-bold text-on-surface">Refactoring API Core</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-tighter">DevTracker / Backend</p>
+</div>
+<button class="bg-error text-on-error w-10 h-10 flex items-center justify-center rounded-lg hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">stop</span>
+</button>
+</div>
+<div class="flex items-center gap-sm">
+<button class="w-10 h-10 flex items-center justify-center text-on-surface-variant hover:bg-surface-container-highest rounded-lg transition-colors">
+<span class="material-symbols-outlined">folder</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center text-on-surface-variant hover:bg-surface-container-highest rounded-lg transition-colors">
+<span class="material-symbols-outlined">sell</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center text-on-surface-variant hover:bg-surface-container-highest rounded-lg transition-colors">
+<span class="material-symbols-outlined">monetization_on</span>
+</button>
+</div>
+</div>
+</header>
+<!-- View Controls -->
+<section class="px-lg pt-lg pb-md flex items-center justify-between">
+<div class="flex gap-1 bg-surface-container p-1 rounded-xl border border-outline-variant">
+<button class="px-md py-1.5 rounded-lg text-label-md bg-surface-container-highest text-primary font-bold transition-all">Calendar</button>
+<button class="px-md py-1.5 rounded-lg text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all">List view</button>
+<button class="px-md py-1.5 rounded-lg text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all">Timesheet</button>
+</div>
+<div class="flex items-center gap-md">
+<div class="flex items-center gap-sm">
+<button class="p-1.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<span class="font-h2 text-h2">Oct 23 - Oct 29, 2023</span>
+<button class="p-1.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+<button class="border border-outline-variant px-md py-1.5 rounded-lg text-label-md hover:bg-surface-container-high transition-all">Today</button>
+</div>
+</section>
+<!-- Weekly Grid Canvas -->
+<section class="flex-1 px-lg pb-lg">
+<div class="h-full bg-surface-container-low border border-outline-variant rounded-xl flex flex-col overflow-hidden relative">
+<!-- Day Headers -->
+<div class="flex border-b border-outline-variant bg-surface-container">
+<div class="w-16 border-r border-outline-variant"></div> <!-- Time Column Spacer -->
+<div class="flex-1 grid grid-cols-7">
+<div class="py-sm px-md text-center border-r border-outline-variant last:border-0">
+<p class="text-label-sm text-on-surface-variant">MON</p>
+<p class="text-h2 font-bold">23</p>
+</div>
+<div class="py-sm px-md text-center border-r border-outline-variant last:border-0">
+<p class="text-label-sm text-on-surface-variant">TUE</p>
+<p class="text-h2 font-bold">24</p>
+</div>
+<div class="py-sm px-md text-center border-r border-outline-variant bg-surface-container-highest last:border-0">
+<p class="text-label-sm text-primary font-bold">WED</p>
+<p class="text-h2 font-bold text-primary">25</p>
+</div>
+<div class="py-sm px-md text-center border-r border-outline-variant last:border-0">
+<p class="text-label-sm text-on-surface-variant">THU</p>
+<p class="text-h2 font-bold">26</p>
+</div>
+<div class="py-sm px-md text-center border-r border-outline-variant last:border-0">
+<p class="text-label-sm text-on-surface-variant">FRI</p>
+<p class="text-h2 font-bold">27</p>
+</div>
+<div class="py-sm px-md text-center border-r border-outline-variant last:border-0">
+<p class="text-label-sm text-on-surface-variant text-error">SAT</p>
+<p class="text-h2 font-bold text-error">28</p>
+</div>
+<div class="py-sm px-md text-center last:border-0">
+<p class="text-label-sm text-on-surface-variant text-error">SUN</p>
+<p class="text-h2 font-bold text-error">29</p>
+</div>
+</div>
+</div>
+<!-- Scrollable Body Area -->
+<div class="flex-1 flex overflow-y-auto relative min-h-[600px]">
+<!-- Time Markers -->
+<div class="w-16 flex flex-col border-r border-outline-variant bg-surface-container-lowest">
+<div class="h-20 flex items-start justify-center pt-2 text-label-sm text-on-surface-variant">09 AM</div>
+<div class="h-20 flex items-start justify-center pt-2 text-label-sm text-on-surface-variant border-t border-outline-variant/30">10 AM</div>
+<div class="h-20 flex items-start justify-center pt-2 text-label-sm text-on-surface-variant border-t border-outline-variant/30">11 AM</div>
+<div class="h-20 flex items-start justify-center pt-2 text-label-sm text-on-surface-variant border-t border-outline-variant/30">12 PM</div>
+<div class="h-20 flex items-start justify-center pt-2 text-label-sm text-on-surface-variant border-t border-outline-variant/30">01 PM</div>
+<div class="h-20 flex items-start justify-center pt-2 text-label-sm text-on-surface-variant border-t border-outline-variant/30">02 PM</div>
+<div class="h-20 flex items-start justify-center pt-2 text-label-sm text-on-surface-variant border-t border-outline-variant/30">03 PM</div>
+<div class="h-20 flex items-start justify-center pt-2 text-label-sm text-on-surface-variant border-t border-outline-variant/30">04 PM</div>
+<div class="h-20 flex items-start justify-center pt-2 text-label-sm text-on-surface-variant border-t border-outline-variant/30">05 PM</div>
+<div class="h-20 flex items-start justify-center pt-2 text-label-sm text-on-surface-variant border-t border-outline-variant/30">06 PM</div>
+</div>
+<!-- Day Grid Columns -->
+<div class="flex-1 grid grid-cols-7 relative">
+<!-- Vertical Grid Lines -->
+<div class="absolute inset-0 grid grid-cols-7 pointer-events-none">
+<div class="border-r border-outline-variant/20"></div>
+<div class="border-r border-outline-variant/20"></div>
+<div class="border-r border-outline-variant/20 bg-primary/5"></div>
+<div class="border-r border-outline-variant/20"></div>
+<div class="border-r border-outline-variant/20"></div>
+<div class="border-r border-outline-variant/20"></div>
+<div></div>
+</div>
+<!-- Current Time Indicator -->
+<div class="absolute w-full h-[2px] bg-primary-container z-20 pointer-events-none top-[340px] flex items-center">
+<div class="w-3 h-3 rounded-full bg-primary-container -ml-[5px] ring-4 ring-primary-container/20"></div>
+</div>
+<!-- Monday Column -->
+<div class="relative px-1 pt-1 space-y-1">
+<div class="absolute top-0 left-0 right-0 h-40 bg-primary-container/20 border border-primary-container rounded-xl p-2 m-1">
+<p class="text-[11px] font-bold text-on-primary-container leading-none">Coding</p>
+<p class="text-[10px] text-on-primary-container/80 truncate">Auth Refactor</p>
+</div>
+<div class="absolute top-[160px] left-0 right-0 h-20 bg-secondary-container/20 border border-secondary-container rounded-xl p-2 m-1">
+<p class="text-[11px] font-bold text-on-secondary-container leading-none">Web</p>
+<p class="text-[10px] text-on-secondary-container/80 truncate">Dashboard CSS</p>
+</div>
+</div>
+<!-- Tuesday Column -->
+<div class="relative px-1 pt-1">
+<div class="absolute top-[80px] left-0 right-0 h-100 bg-[#EC4899]/20 border border-[#EC4899] rounded-xl p-2 m-1">
+<p class="text-[11px] font-bold text-[#EC4899] leading-none">Communication</p>
+<p class="text-[10px] text-[#EC4899]/80 truncate">Weekly Sync</p>
+</div>
+</div>
+<!-- Wednesday Column (Today) -->
+<div class="relative px-1 pt-1">
+<div class="absolute top-0 left-0 right-0 h-60 bg-primary-container/20 border border-primary-container rounded-xl p-2 m-1">
+<p class="text-[11px] font-bold text-on-primary-container leading-none">Coding</p>
+<p class="text-[10px] text-on-primary-container/80 truncate">API Integration</p>
+</div>
+<div class="absolute top-[240px] left-0 right-0 h-120 bg-primary-container/30 border-2 border-primary-container rounded-xl p-2 m-1 ring-2 ring-primary/20 animate-pulse">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-[11px] font-bold text-on-primary-container leading-none">Coding</p>
+<p class="text-[10px] text-on-primary-container/80">Refactoring API Core</p>
+</div>
+<span class="material-symbols-outlined text-primary text-[14px]">bolt</span>
+</div>
+</div>
+</div>
+<!-- Thursday Column -->
+<div class="relative px-1 pt-1">
+<div class="absolute top-[320px] left-0 right-0 h-40 bg-surface-container-highest border border-outline-variant rounded-xl p-2 m-1 opacity-50">
+<p class="text-[11px] font-bold text-on-surface-variant leading-none">Inactivity</p>
+<p class="text-[10px] text-on-surface-variant/80 truncate">Away from keys</p>
+</div>
+</div>
+<!-- Friday Column -->
+<div class="relative px-1 pt-1">
+<div class="absolute top-[40px] left-0 right-0 h-80 bg-secondary-container/20 border border-secondary-container rounded-xl p-2 m-1">
+<p class="text-[11px] font-bold text-on-secondary-container leading-none">Web</p>
+<p class="text-[10px] text-on-secondary-container/80 truncate">Landing Page Build</p>
+</div>
+</div>
+<!-- Sat & Sun (Empty / Muted) -->
+<div class="bg-surface-container-lowest/30"></div>
+<div class="bg-surface-container-lowest/30"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Stats Overview Bento Section -->
+<section class="px-lg pb-lg grid grid-cols-4 gap-md">
+<div class="col-span-1 bg-surface-container border border-outline-variant rounded-xl p-md">
+<p class="text-label-sm text-on-surface-variant">Daily Total</p>
+<div class="flex items-end gap-sm mt-sm">
+<h3 class="font-display text-display leading-none">6h 42m</h3>
+<span class="text-primary text-label-sm font-bold mb-1">+12% vs avg</span>
+</div>
+</div>
+<div class="col-span-1 bg-surface-container border border-outline-variant rounded-xl p-md">
+<p class="text-label-sm text-on-surface-variant">Projects Active</p>
+<div class="flex items-center gap-md mt-sm">
+<h3 class="font-display text-display">4</h3>
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full bg-primary border-2 border-surface-container"></div>
+<div class="w-6 h-6 rounded-full bg-secondary border-2 border-surface-container"></div>
+<div class="w-6 h-6 rounded-full bg-tertiary border-2 border-surface-container"></div>
+</div>
+</div>
+</div>
+<div class="col-span-2 bg-surface-container border border-outline-variant rounded-xl p-md flex items-center justify-between">
+<div class="space-y-sm">
+<p class="text-label-sm text-on-surface-variant">Focus Heatmap</p>
+<div class="flex gap-1">
+<div class="w-4 h-4 rounded bg-primary/20"></div>
+<div class="w-4 h-4 rounded bg-primary/40"></div>
+<div class="w-4 h-4 rounded bg-primary/60"></div>
+<div class="w-4 h-4 rounded bg-primary/80"></div>
+<div class="w-4 h-4 rounded bg-primary"></div>
+<div class="w-4 h-4 rounded bg-primary/60"></div>
+<div class="w-4 h-4 rounded bg-primary/20"></div>
+<div class="w-4 h-4 rounded bg-primary/10"></div>
+<div class="w-4 h-4 rounded bg-primary/40"></div>
+<div class="w-4 h-4 rounded bg-primary/80"></div>
+</div>
+</div>
+<div class="text-right">
+<p class="text-label-sm text-on-surface-variant">Top Category</p>
+<p class="text-label-md font-bold text-primary">Backend Dev</p>
+</div>
+</div>
+</section>
+</main>
+<!-- FAB (Contextual for New Entry) -->
+<button class="fixed bottom-lg right-lg w-14 h-14 bg-primary-container text-on-primary-container rounded-full shadow-2xl flex items-center justify-center hover:scale-105 active:scale-95 transition-all z-50 group">
+<span class="material-symbols-outlined text-[28px] group-hover:rotate-90 transition-transform">add</span>
+</button>
+</body></html>

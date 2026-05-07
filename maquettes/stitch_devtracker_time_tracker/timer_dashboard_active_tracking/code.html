@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111125;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .timer-glow {
+            box-shadow: 0 0 15px rgba(124, 58, 237, 0.4);
+        }
+        /* Custom scrollbar for high-density feel */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111125;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333348;
+            border-radius: 3px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary-fixed-variant": "#713700",
+                      "on-primary-fixed-variant": "#5a00c6",
+                      "on-background": "#e2e0fc",
+                      "surface-variant": "#333348",
+                      "surface-container-low": "#1a1a2e",
+                      "primary": "#d2bbff",
+                      "surface-container-high": "#28283d",
+                      "error": "#ffb4ab",
+                      "on-primary-container": "#ede0ff",
+                      "on-error-container": "#ffdad6",
+                      "error-container": "#93000a",
+                      "secondary-fixed": "#f0dbff",
+                      "surface": "#111125",
+                      "primary-fixed-dim": "#d2bbff",
+                      "surface-container": "#1e1e32",
+                      "tertiary": "#ffb784",
+                      "surface-dim": "#111125",
+                      "on-secondary-container": "#d6a9ff",
+                      "outline": "#958da1",
+                      "secondary": "#ddb7ff",
+                      "secondary-fixed-dim": "#ddb7ff",
+                      "tertiary-fixed-dim": "#ffb784",
+                      "primary-fixed": "#eaddff",
+                      "primary-container": "#7c3aed",
+                      "on-error": "#690005",
+                      "inverse-primary": "#732ee4",
+                      "tertiary-fixed": "#ffdcc6",
+                      "inverse-on-surface": "#2f2e43",
+                      "surface-tint": "#d2bbff",
+                      "on-primary-fixed": "#25005a",
+                      "outline-variant": "#4a4455",
+                      "on-tertiary-fixed": "#301400",
+                      "on-tertiary": "#4f2500",
+                      "surface-bright": "#37374d",
+                      "inverse-surface": "#e2e0fc",
+                      "on-surface": "#e2e0fc",
+                      "on-secondary-fixed": "#2c0051",
+                      "on-tertiary-container": "#ffe0cd",
+                      "on-secondary-fixed-variant": "#6900b3",
+                      "on-secondary": "#490080",
+                      "on-primary": "#3f008e",
+                      "surface-container-highest": "#333348",
+                      "tertiary-container": "#a15100",
+                      "on-surface-variant": "#ccc3d8",
+                      "surface-container-lowest": "#0c0c1f",
+                      "secondary-container": "#6f00be",
+                      "background": "#111125"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "xl": "32px",
+                      "sm": "8px",
+                      "xs": "4px",
+                      "lg": "24px",
+                      "md": "16px",
+                      "gutter": "16px",
+                      "base": "4px",
+                      "sidebar-width": "240px"
+              },
+              "fontFamily": {
+                      "h2": ["Inter"],
+                      "display": ["Inter"],
+                      "body-md": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "h1": ["Inter"],
+                      "label-md": ["Inter"],
+                      "code": ["monospace"],
+                      "label-sm": ["Inter"]
+              },
+              "fontSize": {
+                      "h2": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                      "display": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "body-lg": ["15px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "h1": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "label-md": ["13px", {"lineHeight": "18px", "fontWeight": "500"}],
+                      "code": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}]
+              }
+            },
+          },
+        }
+      </script>
+</head>
+<body class="bg-background text-on-surface">
+<!-- SIDEBAR -->
+<aside class="w-sidebar-width h-screen fixed left-0 top-0 border-r border-outline-variant bg-surface-dim flex flex-col py-lg z-50">
+<div class="px-lg mb-xl">
+<h1 class="font-h1 text-h1 font-black text-primary tracking-tight">DevTracker</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Technical Workflow</p>
+</div>
+<nav class="flex-1 space-y-base overflow-y-auto px-md">
+<!-- TRACK SECTION -->
+<div class="mb-lg">
+<p class="font-label-sm text-label-sm text-outline px-md mb-xs uppercase tracking-widest opacity-50">Track</p>
+<div class="space-y-base">
+<a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface px-4 py-2 transition-colors hover:bg-surface-container-high group" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="font-label-md">Overview</span>
+</a>
+<a class="flex items-center gap-md text-primary font-bold bg-surface-container-highest border-l-4 border-primary px-4 py-2" href="#">
+<span class="material-symbols-outlined text-[20px]" data-weight="fill" style="font-variation-settings: 'FILL' 1;">timer</span>
+<span class="font-label-md">Timer</span>
+</a>
+</div>
+</div>
+<!-- ANALYZE SECTION -->
+<div class="mb-lg">
+<p class="font-label-sm text-label-sm text-outline px-md mb-xs uppercase tracking-widest opacity-50">Analyze</p>
+<div class="space-y-base">
+<a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface px-4 py-2 transition-colors hover:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined text-[20px]">bar_chart</span>
+<span class="font-label-md">Reports</span>
+</a>
+</div>
+</div>
+<!-- MANAGE SECTION -->
+<div class="mb-lg">
+<p class="font-label-sm text-label-sm text-outline px-md mb-xs uppercase tracking-widest opacity-50">Manage</p>
+<div class="space-y-base">
+<a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface px-4 py-2 transition-colors hover:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined text-[20px]">folder</span>
+<span class="font-label-md">Projects</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface px-4 py-2 transition-colors hover:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined text-[20px]">person</span>
+<span class="font-label-md">Clients</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface px-4 py-2 transition-colors hover:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span class="font-label-md">Members</span>
+</a>
+</div>
+</div>
+</nav>
+<!-- FOOTER NAV -->
+<div class="px-md pt-lg border-t border-outline-variant mt-auto space-y-base">
+<a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface px-4 py-2 transition-colors hover:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="font-label-md">Settings</span>
+</a>
+<div class="flex items-center gap-md px-4 py-2 mt-md">
+<img alt="DevTracker User Profile" class="w-8 h-8 rounded-full border border-outline-variant bg-surface-container" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOeyDOl0uaSAUNSzkEusf37DTXkrujN6O3-4k3G3E1GPDWsxIMCsxhYAf4wN7-S9DzkYmmWFJKNSajIl8zvY3HHr3EpGldOEqAYPzNhn-TOlVlXooucd3_PgkiFpp39JTDWLdf9Sp72drbFBotqtMAs1HaiOwZgGxgIh4S7zhesfb_-dNmPei3g01g_1ImK9J3iyuwxiKTJdqAilDf-J8QnjKWhw_7RYqFsCaXl9oPDwu5cueTuSQSmgZwKKU81k-EOS2D2sH1OUY2"/>
+<div class="overflow-hidden">
+<p class="font-label-md text-on-surface truncate">Alex Dev</p>
+<p class="font-label-sm text-on-surface-variant truncate opacity-60">Pro Account</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- MAIN CONTENT -->
+<main class="ml-sidebar-width min-h-screen flex flex-col">
+<!-- TOP APP BAR / TIMER -->
+<header class="sticky top-0 z-40 bg-surface-container border-b border-outline-variant px-lg h-20 flex items-center justify-between">
+<div class="flex items-center gap-xl">
+<div class="flex flex-col">
+<div class="flex items-center gap-md">
+<span class="flex h-2 w-2 rounded-full bg-primary animate-pulse"></span>
+<p class="font-h1 text-h1 text-primary-fixed tracking-tight">0:42:15</p>
+</div>
+<p class="font-label-sm text-primary tracking-wide">Coding (ACTIVE)</p>
+</div>
+<div class="h-10 w-px bg-outline-variant mx-md"></div>
+<!-- Category Switcher -->
+<div class="flex gap-sm p-1 bg-surface-container-low rounded-lg border border-outline-variant">
+<button class="px-md py-1.5 rounded-md bg-primary-container text-on-primary-container font-label-md timer-glow transition-all flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">code</span>
+                        Coding
+                    </button>
+<button class="px-md py-1.5 rounded-md hover:bg-surface-container-highest text-on-surface-variant font-label-md transition-colors flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">language</span>
+                        Web
+                    </button>
+<button class="px-md py-1.5 rounded-md hover:bg-surface-container-highest text-on-surface-variant font-label-md transition-colors flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">chat</span>
+                        Communication
+                    </button>
+<button class="px-md py-1.5 rounded-md hover:bg-surface-container-highest text-on-surface-variant font-label-md transition-colors flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">pause_circle</span>
+                        Inactivity
+                    </button>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="flex items-center gap-xs px-md py-2 bg-surface-container-lowest border border-outline-variant rounded-md">
+<span class="material-symbols-outlined text-primary text-[18px]">sell</span>
+<span class="font-code text-on-surface-variant">#devtracker-ui</span>
+</div>
+<button class="h-12 w-12 rounded-full bg-error-container text-on-error-container flex items-center justify-center hover:opacity-90 transition-all active:scale-95">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">stop</span>
+</button>
+</div>
+</header>
+<!-- DASHBOARD BODY -->
+<div class="p-lg flex-1 overflow-y-auto space-y-lg">
+<!-- DAILY METRICS -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-md">
+<div class="bg-surface-container border border-outline-variant p-md rounded-lg flex flex-col gap-xs group hover:border-primary transition-colors">
+<span class="font-label-sm text-on-surface-variant group-hover:text-primary">Coding Today</span>
+<span class="font-display text-display text-on-surface">4h 12m</span>
+<div class="w-full bg-surface-container-highest h-1 rounded-full overflow-hidden mt-sm">
+<div class="bg-primary h-full w-[65%]"></div>
+</div>
+</div>
+<div class="bg-surface-container border border-outline-variant p-md rounded-lg flex flex-col gap-xs group hover:border-secondary transition-colors">
+<span class="font-label-sm text-on-surface-variant group-hover:text-secondary">Web Today</span>
+<span class="font-display text-display text-on-surface">1h 05m</span>
+<div class="w-full bg-surface-container-highest h-1 rounded-full overflow-hidden mt-sm">
+<div class="bg-secondary h-full w-[25%]"></div>
+</div>
+</div>
+<div class="bg-surface-container border border-outline-variant p-md rounded-lg flex flex-col gap-xs group hover:border-tertiary transition-colors">
+<span class="font-label-sm text-on-surface-variant group-hover:text-tertiary">Comm Today</span>
+<span class="font-display text-display text-on-surface">0h 45m</span>
+<div class="w-full bg-surface-container-highest h-1 rounded-full overflow-hidden mt-sm">
+<div class="bg-tertiary h-full w-[15%]"></div>
+</div>
+</div>
+<div class="bg-surface-container border border-outline-variant p-md rounded-lg flex flex-col gap-xs group hover:border-error transition-colors">
+<span class="font-label-sm text-on-surface-variant group-hover:text-error">Inactivity</span>
+<span class="font-display text-display text-on-surface">0h 40m</span>
+<div class="w-full bg-surface-container-highest h-1 rounded-full overflow-hidden mt-sm">
+<div class="bg-error h-full w-[10%]"></div>
+</div>
+</div>
+</div>
+<!-- WEEKLY CALENDAR VIEW -->
+<div class="bg-surface-container border border-outline-variant rounded-lg overflow-hidden flex flex-col">
+<div class="p-md border-b border-outline-variant flex items-center justify-between bg-surface-container-high">
+<div class="flex items-center gap-md">
+<h3 class="font-h2 text-h2">March 11 — March 17</h3>
+<div class="flex border border-outline-variant rounded-md overflow-hidden bg-surface-container-low">
+<button class="p-1 hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-[20px]">chevron_left</span>
+</button>
+<button class="p-1 border-l border-outline-variant hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="flex gap-sm">
+<button class="px-md py-1.5 rounded-md border border-outline-variant font-label-md bg-surface-container-highest">Week</button>
+<button class="px-md py-1.5 rounded-md hover:bg-surface-container-highest font-label-md">Month</button>
+</div>
+</div>
+<div class="flex flex-1 min-h-[500px]">
+<!-- Time Column -->
+<div class="w-16 border-r border-outline-variant flex flex-col text-center pt-md opacity-40 font-code text-[11px] bg-surface-container-lowest">
+<div class="h-20">09:00</div>
+<div class="h-20">10:00</div>
+<div class="h-20">11:00</div>
+<div class="h-20">12:00</div>
+<div class="h-20">13:00</div>
+<div class="h-20">14:00</div>
+<div class="h-20">15:00</div>
+</div>
+<!-- Days Grid -->
+<div class="flex-1 grid grid-cols-7 relative">
+<!-- Vertical Grid Lines -->
+<div class="absolute inset-0 grid grid-cols-7 pointer-events-none">
+<div class="border-r border-outline-variant/30"></div>
+<div class="border-r border-outline-variant/30"></div>
+<div class="border-r border-outline-variant/30"></div>
+<div class="border-r border-outline-variant/30"></div>
+<div class="border-r border-outline-variant/30"></div>
+<div class="border-r border-outline-variant/30"></div>
+</div>
+<!-- Horizontal Grid Lines -->
+<div class="absolute inset-0 flex flex-col pointer-events-none">
+<div class="h-20 border-b border-outline-variant/30"></div>
+<div class="h-20 border-b border-outline-variant/30"></div>
+<div class="h-20 border-b border-outline-variant/30"></div>
+<div class="h-20 border-b border-outline-variant/30"></div>
+<div class="h-20 border-b border-outline-variant/30"></div>
+<div class="h-20 border-b border-outline-variant/30"></div>
+</div>
+<!-- DAY 1: MON -->
+<div class="p-2 relative">
+<p class="font-label-sm text-center mb-md uppercase opacity-50">Mon 11</p>
+<!-- Time Block -->
+<div class="absolute top-20 left-1 right-1 h-32 bg-primary-container/20 border border-primary/50 rounded-md p-xs group cursor-pointer hover:bg-primary-container/30 transition-all">
+<div class="flex flex-col gap-xs overflow-hidden">
+<span class="font-label-sm text-primary font-bold truncate">Frontend Refactor</span>
+<span class="text-[10px] opacity-70">09:15 - 11:45</span>
+</div>
+</div>
+</div>
+<!-- DAY 2: TUE -->
+<div class="p-2 relative">
+<p class="font-label-sm text-center mb-md uppercase opacity-50">Tue 12</p>
+<div class="absolute top-28 left-1 right-1 h-20 bg-secondary-container/20 border border-secondary/50 rounded-md p-xs">
+<div class="flex flex-col gap-xs overflow-hidden">
+<span class="font-label-sm text-secondary font-bold truncate">Standup Sync</span>
+<span class="text-[10px] opacity-70">10:00 - 11:00</span>
+</div>
+</div>
+</div>
+<!-- DAY 3: WED -->
+<div class="p-2 relative">
+<p class="font-label-sm text-center mb-md uppercase opacity-50">Wed 13</p>
+<div class="absolute top-20 left-1 right-1 h-48 bg-primary-container/20 border border-primary/50 rounded-md p-xs">
+<div class="flex flex-col gap-xs overflow-hidden">
+<span class="font-label-sm text-primary font-bold truncate">Backend API Fix</span>
+<span class="text-[10px] opacity-70">09:00 - 12:45</span>
+</div>
+</div>
+</div>
+<!-- DAY 4: THU (Today) -->
+<div class="p-2 relative bg-surface-container-highest/10">
+<p class="font-label-sm text-center mb-md uppercase text-primary font-black">Thu 14</p>
+<div class="absolute top-48 left-1 right-1 h-16 bg-primary-container/20 border border-primary/50 rounded-md p-xs">
+<div class="flex flex-col gap-xs overflow-hidden">
+<span class="font-label-sm text-primary font-bold truncate">UI Design Review</span>
+<span class="text-[10px] opacity-70">12:15 - 13:15</span>
+</div>
+</div>
+<!-- Current Active Timer -->
+<div class="absolute top-[320px] left-1 right-1 h-24 bg-primary rounded-md p-xs text-on-primary shadow-lg ring-2 ring-primary/20 z-10">
+<div class="flex flex-col gap-xs overflow-hidden">
+<span class="font-label-md font-bold truncate">Coding Features</span>
+<span class="text-[10px] font-bold">15:00 - ACTIVE</span>
+</div>
+</div>
+</div>
+<!-- DAY 5-7 (Empty) -->
+<div class="p-2 relative">
+<p class="font-label-sm text-center mb-md uppercase opacity-50">Fri 15</p>
+</div>
+<div class="p-2 relative bg-surface-container-lowest/30">
+<p class="font-label-sm text-center mb-md uppercase opacity-30">Sat 16</p>
+</div>
+<div class="p-2 relative bg-surface-container-lowest/30">
+<p class="font-label-sm text-center mb-md uppercase opacity-30">Sun 17</p>
+</div>
+</div>
+</div>
+</div>
+<!-- RECENT ENTRIES TABLE -->
+<div class="space-y-md pb-lg">
+<div class="flex items-center justify-between">
+<h3 class="font-h2 text-h2">Recent Entries</h3>
+<button class="text-primary font-label-md hover:underline">View all reports</button>
+</div>
+<div class="space-y-sm">
+<!-- Entry Card -->
+<div class="flex items-center justify-between p-md bg-surface-container border border-outline-variant rounded-lg hover:border-outline transition-colors group">
+<div class="flex items-center gap-lg flex-1">
+<div class="h-10 w-10 rounded bg-primary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">terminal</span>
+</div>
+<div>
+<p class="font-label-md text-on-surface">Optimizing build pipeline for dev-tracker-core</p>
+<div class="flex items-center gap-md mt-xs">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-surface-container-highest text-on-surface-variant">Engineering</span>
+<span class="flex items-center gap-xs text-label-sm opacity-50"><span class="material-symbols-outlined text-[14px]">calendar_today</span> Mar 13, 2024</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-xl">
+<span class="font-code text-on-surface">3:24:00</span>
+<button class="text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity p-2 hover:bg-surface-container-highest rounded-full">
+<span class="material-symbols-outlined text-[20px]">play_arrow</span>
+</button>
+<button class="text-on-surface-variant p-2 hover:bg-surface-container-highest rounded-full">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Entry Card 2 -->
+<div class="flex items-center justify-between p-md bg-surface-container border border-outline-variant rounded-lg hover:border-outline transition-colors group">
+<div class="flex items-center gap-lg flex-1">
+<div class="h-10 w-10 rounded bg-secondary-container/20 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">forum</span>
+</div>
+<div>
+<p class="font-label-md text-on-surface">Weekly sprint planning with stakeholders</p>
+<div class="flex items-center gap-md mt-xs">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-surface-container-highest text-on-surface-variant">Management</span>
+<span class="flex items-center gap-xs text-label-sm opacity-50"><span class="material-symbols-outlined text-[14px]">calendar_today</span> Mar 12, 2024</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-xl">
+<span class="font-code text-on-surface">1:00:15</span>
+<button class="text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity p-2 hover:bg-surface-container-highest rounded-full">
+<span class="material-symbols-outlined text-[20px]">play_arrow</span>
+</button>
+<button class="text-on-surface-variant p-2 hover:bg-surface-container-highest rounded-full">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- FLOATING ACTION BUTTON (FOR MOBILE VIEW OVERRIDE OR QUICK ACTION) -->
+<div class="fixed bottom-lg right-lg lg:hidden">
+<button class="h-14 w-14 rounded-full bg-primary-container text-on-primary-container shadow-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</div>
+</body></html>
